@@ -1,6 +1,6 @@
 import { VARIETALS } from "../data/varietals.js";
 import { assessDrinkingWindow, type DrinkingWindowAssessment } from "../lib/drinking-window.js";
-import { findBestMatch, findBestMatches } from "../lib/fuzzy.js";
+import { findBestMatch, findBestMatches, normalizeQuery, rankClosest } from "../lib/fuzzy.js";
 import { formatTempRange } from "../lib/units.js";
 import type { QualityTier, VarietalProfile } from "../types.js";
 
@@ -15,6 +15,7 @@ export interface InspectVarietalResult {
   query: string;
   matchedOn: string;
   matchScore: number;
+  matchedFrom?: string;
   profile: VarietalProfile & {
     servingTempLabel: { fahrenheit: string; celsius: string };
   };
@@ -36,9 +37,8 @@ export function inspectVarietal(input: InspectVarietalInput): InspectVarietalRes
   const qualityTier = input.qualityTier ?? "village";
   const hit = findBestMatch(input.query, VARIETALS);
   if (!hit) {
-    const suggestions = findBestMatches(input.query, VARIETALS, 5).map((entry) => entry.item.name);
-    const fallback = VARIETALS.slice(0, 8).map((entry) => entry.name);
-    throw new VarietalLookupError(input.query, suggestions.length > 0 ? suggestions : fallback);
+    const suggestions = rankClosest(input.query, VARIETALS, 8).map((entry) => entry.item.name);
+    throw new VarietalLookupError(input.query, suggestions);
   }
 
   const alternatives = findBestMatches(input.query, VARIETALS, 4)
@@ -58,6 +58,10 @@ export function inspectVarietal(input: InspectVarietalInput): InspectVarietalRes
     },
     alternatives,
   };
+
+  if (normalizeQuery(input.query) !== normalizeQuery(hit.item.name)) {
+    result.matchedFrom = `Resolved "${input.query}" to ${hit.item.name} via "${hit.matchedOn}".`;
+  }
 
   if (input.vintage !== undefined) {
     result.drinkingWindow = assessDrinkingWindow(

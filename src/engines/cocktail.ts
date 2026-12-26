@@ -1,5 +1,5 @@
 import { INGREDIENTS } from "../data/ingredients.js";
-import { findBestMatch, findBestMatches } from "../lib/fuzzy.js";
+import { findBestMatch, rankClosest } from "../lib/fuzzy.js";
 import { fromMl, round, toMl } from "../lib/units.js";
 import type {
   CocktailIngredientInput,
@@ -128,14 +128,14 @@ export function resolveIngredient(input: CocktailIngredientInput): ResolvedIngre
     input.abv !== undefined || input.sugarPercent !== undefined || input.acidPercent !== undefined;
 
   if (!hit && !hasOverride) {
-    const suggestions = findBestMatches(input.name, INGREDIENTS, 5).map((entry) => entry.item.name);
+    const suggestions = rankClosest(input.name, INGREDIENTS, 8).map((entry) => entry.item.name);
     throw new CocktailLookupError(input.name, suggestions);
   }
 
   if (!hit && (input.abv === undefined || input.sugarPercent === undefined || input.acidPercent === undefined)) {
     throw new CocktailLookupError(
       input.name,
-      findBestMatches(input.name, INGREDIENTS, 5).map((entry) => entry.item.name),
+      rankClosest(input.name, INGREDIENTS, 8).map((entry) => entry.item.name),
     );
   }
 

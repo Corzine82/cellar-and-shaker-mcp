@@ -33,4 +33,27 @@ describe("swap_bar_ingredient", () => {
     expect(result.suggestions.length).toBeGreaterThan(0);
     expect(result.notes.join(" ")).toMatch(/No curated substitution/i);
   });
+
+  it("ranks unknown-ingredient suggestions by similarity instead of catalog order", () => {
+    const result = swapBarIngredient({ ingredient: "chartreuse verte" });
+    if (result.matchedIngredient) {
+      expect(result.matchedIngredient).toMatch(/Chartreuse/i);
+      return;
+    }
+    expect(result.suggestions[0]).toMatch(/Chartreuse/i);
+    expect(result.suggestions.slice(0, 3)).not.toEqual([
+      "Green Chartreuse",
+      "Yellow Chartreuse",
+      "Cointreau / Triple Sec",
+    ]);
+  });
+
+  it("suggests close bottles for a misspelled ingredient", () => {
+    const result = swapBarIngredient({ ingredient: "campari bitter" });
+    if (result.matchedIngredient) {
+      expect(result.matchedIngredient).toBe("Campari");
+      return;
+    }
+    expect(result.suggestions[0]).toBe("Campari");
+  });
 });

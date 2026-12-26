@@ -1,4 +1,5 @@
 import type { VarietalProfile } from "../types.js";
+import { MORE_VARIETALS } from "./varietals-more.js";
 import { temp, window, windows } from "./windows.js";
 
 const WHITE_GLASS = "White wine glass";
@@ -6,7 +7,7 @@ const AROMATIC_GLASS = "Aromatic white glass";
 const BURGUNDY_GLASS = "Burgundy glass";
 const BORDEAUX_GLASS = "Bordeaux glass";
 
-export const VARIETALS: VarietalProfile[] = [
+const CORE_VARIETALS: VarietalProfile[] = [
   {
     id: "chardonnay",
     name: "Chardonnay",
@@ -36,7 +37,7 @@ export const VARIETALS: VarietalProfile[] = [
   {
     id: "sauvignon-blanc",
     name: "Sauvignon Blanc",
-    aliases: ["sauv blanc", "sb", "fumé blanc", "fume blanc"],
+    aliases: ["sauv blanc", "sav blanc", "sauvignon", "sb", "fumé blanc", "fume blanc"],
     kind: "varietal",
     color: "white",
     body: 2,
@@ -114,7 +115,7 @@ export const VARIETALS: VarietalProfile[] = [
   {
     id: "albarino",
     name: "Albariño",
-    aliases: ["albarino", "alvarinho"],
+    aliases: ["albarino", "alvarinho", "rias baixas"],
     kind: "varietal",
     color: "white",
     body: 2,
@@ -218,7 +219,7 @@ export const VARIETALS: VarietalProfile[] = [
   {
     id: "gruner-veltliner",
     name: "Grüner Veltliner",
-    aliases: ["gruner", "gruener veltliner", "gruner veltliner"],
+    aliases: ["gruner", "gruener veltliner", "gruner veltliner", "gv"],
     kind: "varietal",
     color: "white",
     body: 2,
@@ -244,7 +245,7 @@ export const VARIETALS: VarietalProfile[] = [
   {
     id: "semillon",
     name: "Sémillon",
-    aliases: ["semillon"],
+    aliases: ["semillon", "semillon blanc"],
     kind: "varietal",
     color: "white",
     body: 3,
@@ -400,7 +401,7 @@ export const VARIETALS: VarietalProfile[] = [
   {
     id: "cabernet-sauvignon",
     name: "Cabernet Sauvignon",
-    aliases: ["cab", "cabernet", "cab sauv"],
+    aliases: ["cab", "cabernet", "cab sauv", "cabernet sauv"],
     kind: "varietal",
     color: "red",
     body: 5,
@@ -452,7 +453,7 @@ export const VARIETALS: VarietalProfile[] = [
   {
     id: "syrah",
     name: "Syrah",
-    aliases: ["shiraz", "hermitage", "cote rotie", "côte-rôtie"],
+    aliases: ["shiraz", "hermitage", "cote rotie", "côte-rôtie", "syra"],
     kind: "varietal",
     color: "red",
     body: 4,
@@ -686,7 +687,7 @@ export const VARIETALS: VarietalProfile[] = [
   {
     id: "mourvedre",
     name: "Mourvèdre",
-    aliases: ["mourvedre", "monastrell", "mataro"],
+    aliases: ["mourvedre", "monastrell", "mataro", "mourvedre bandol"],
     kind: "varietal",
     color: "red",
     body: 5,
@@ -712,7 +713,7 @@ export const VARIETALS: VarietalProfile[] = [
   {
     id: "cabernet-franc",
     name: "Cabernet Franc",
-    aliases: ["cab franc", "bouchet", "chinon"],
+    aliases: ["cab franc", "cabernet franc", "bouchet", "chinon", "cf"],
     kind: "varietal",
     color: "red",
     body: 3,
@@ -738,7 +739,7 @@ export const VARIETALS: VarietalProfile[] = [
   {
     id: "carmenere",
     name: "Carménère",
-    aliases: ["carmenere", "grand vidure"],
+    aliases: ["carmenere", "grand vidure", "carmenere chile"],
     kind: "varietal",
     color: "red",
     body: 4,
@@ -764,7 +765,7 @@ export const VARIETALS: VarietalProfile[] = [
   {
     id: "petite-sirah",
     name: "Petite Sirah",
-    aliases: ["durif", "petite syrah"],
+    aliases: ["durif", "petite syrah", "ps", "petite sirah"],
     kind: "varietal",
     color: "red",
     body: 5,
@@ -790,7 +791,7 @@ export const VARIETALS: VarietalProfile[] = [
   {
     id: "touriga-nacional",
     name: "Touriga Nacional",
-    aliases: ["touriga"],
+    aliases: ["touriga", "touriga nacional", "tn"],
     kind: "varietal",
     color: "red",
     body: 5,
@@ -1048,5 +1049,7 @@ export const VARIETALS: VarietalProfile[] = [
     notes: "Pale, dry, and meant to be drunk young and cool.",
   },
 ];
+
+export const VARIETALS: VarietalProfile[] = [...CORE_VARIETALS, ...MORE_VARIETALS];
 
 export const VARIETAL_COUNT = VARIETALS.length;

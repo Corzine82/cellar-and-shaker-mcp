@@ -32,7 +32,7 @@ Each match includes a numeric fit score, a short "why it works" note, clash warn
 
 ### `inspect_varietal`
 
-Looks up about 40 grapes and classic styles with fuzzy alias matching (`Cab`, `Shiraz`, `Albariño`, `Champagne`, `Barolo`, `Chablis`). The profile includes color, body, acidity, tannin, alcohol range, oak, aromatics, benchmark regions, serving temperature, glassware, decant time, and drinking windows by quality tier.
+Looks up about 80 grapes and classic styles with fuzzy alias matching (`Cab`, `Shiraz`, `Albariño`, `Petit Verdot`, `CdP`, `Champagne`, `Barolo`, `Chablis`). Minor typos resolve when the match is close; otherwise the tool returns the nearest catalog names ranked by similarity. The profile includes color, body, acidity, tannin, alcohol range, oak, aromatics, benchmark regions, serving temperature, glassware, decant time, and drinking windows by quality tier.
 
 Pass `vintage` and optional `qualityTier` (`everyday`, `village`, `reserve`, `grand-cru`) to classify the bottle as `too-young`, `entering-window`, `peak`, `mature`, or `past-peak` relative to the current year.
 

@@ -1,5 +1,5 @@
 import { SUBSTITUTIONS } from "../data/substitutions.js";
-import { findBestMatch, findBestMatches } from "../lib/fuzzy.js";
+import { findBestMatch, rankClosest } from "../lib/fuzzy.js";
 import type { SubstitutionOption } from "../data/substitutions.js";
 
 export interface SwapBarIngredientInput {
@@ -30,17 +30,14 @@ export function swapBarIngredient(
 ): SwapBarIngredientResult | SwapFallbackResult {
   const hit = findBestMatch(input.ingredient, SUBSTITUTIONS);
   if (!hit) {
-    const suggestions = findBestMatches(input.ingredient, SUBSTITUTIONS, 6).map(
+    const suggestions = rankClosest(input.ingredient, SUBSTITUTIONS, 8).map(
       (entry) => entry.item.name,
     );
     const fallback: SwapFallbackResult = {
       query: input.ingredient,
       matchedIngredient: null,
       substitutions: [],
-      suggestions:
-        suggestions.length > 0
-          ? suggestions
-          : SUBSTITUTIONS.slice(0, 8).map((entry) => entry.name),
+      suggestions,
       notes: [
         `No curated substitution sheet matched "${input.ingredient}".`,
         "Try a common bar bottle name, or rebuild the drink around a similar category: bitter aperitivo, orange liqueur, sweet vermouth, or citrus.",
