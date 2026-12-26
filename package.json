@@ -1,0 +1,48 @@
+{
+  "name": "cellar-and-shaker-mcp",
+  "version": "0.1.0",
+  "description": "Stdio MCP server for wine pairing, varietal lookup, cocktail balance, bar substitutions, and a local cellar.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Cory Hall",
+  "bin": {
+    "cellar-and-shaker-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/index.js",
+    "dev": "tsx src/index.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "wine",
+    "enology",
+    "cocktails",
+    "bartending"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Corzine82/cellar-and-shaker-mcp.git"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

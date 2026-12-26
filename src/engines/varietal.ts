@@ -1,0 +1,76 @@
+import { VARIETALS } from "../data/varietals.js";
+import { assessDrinkingWindow, type DrinkingWindowAssessment } from "../lib/drinking-window.js";
+import { findBestMatch, findBestMatches } from "../lib/fuzzy.js";
+import { formatTempRange } from "../lib/units.js";
+import type { QualityTier, VarietalProfile } from "../types.js";
+
+export interface InspectVarietalInput {
+  query: string;
+  vintage?: number;
+  qualityTier?: QualityTier;
+  currentYear?: number;
+}
+
+export interface InspectVarietalResult {
+  query: string;
+  matchedOn: string;
+  matchScore: number;
+  profile: VarietalProfile & {
+    servingTempLabel: { fahrenheit: string; celsius: string };
+  };
+  drinkingWindow?: DrinkingWindowAssessment;
+  alternatives: Array<{ name: string; score: number }>;
+}
+
+export class VarietalLookupError extends Error {
+  readonly suggestions: string[];
+
+  constructor(query: string, suggestions: string[]) {
+    super(`No varietal or classic style matched "${query}".`);
+    this.name = "VarietalLookupError";
+    this.suggestions = suggestions;
+  }
+}
+
+export function inspectVarietal(input: InspectVarietalInput): InspectVarietalResult {
+  const qualityTier = input.qualityTier ?? "village";
+  const hit = findBestMatch(input.query, VARIETALS);
+  if (!hit) {
+    const suggestions = findBestMatches(input.query, VARIETALS, 5).map((entry) => entry.item.name);
+    const fallback = VARIETALS.slice(0, 8).map((entry) => entry.name);
+    throw new VarietalLookupError(input.query, suggestions.length > 0 ? suggestions : fallback);
+  }
+
+  const alternatives = findBestMatches(input.query, VARIETALS, 4)
+    .filter((entry) => entry.item.id !== hit.item.id)
+    .map((entry) => ({ name: entry.item.name, score: entry.score }));
+
+  const result: InspectVarietalResult = {
+    query: input.query,
+    matchedOn: hit.matchedOn,
+    matchScore: hit.score,
+    profile: {
+      ...hit.item,
+      servingTempLabel: {
+        fahrenheit: formatTempRange(hit.item.servingTemp.minF, hit.item.servingTemp.maxF, "F"),
+        celsius: formatTempRange(hit.item.servingTemp.minC, hit.item.servingTemp.maxC, "C"),
+      },
+    },
+    alternatives,
+  };
+
+  if (input.vintage !== undefined) {
+    result.drinkingWindow = assessDrinkingWindow(
+      input.vintage,
+      hit.item.drinkingWindowYears[qualityTier],
+      qualityTier,
+      input.currentYear,
+    );
+  }
+
+  return result;
+}
+
+export function lookupVarietal(query: string): VarietalProfile | undefined {
+  return findBestMatch(query, VARIETALS)?.item;
+}
