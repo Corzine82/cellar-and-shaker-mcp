@@ -10,16 +10,14 @@ export function temp(minF: number, maxF: number): ServingTemp {
 }
 
 export function windows(
-  everyday: DrinkingWindow,
-  village: DrinkingWindow,
+  value: DrinkingWindow,
   reserve: DrinkingWindow,
-  grandCru: DrinkingWindow,
+  flagship: DrinkingWindow,
 ): Record<QualityTier, DrinkingWindow> {
   return {
-    everyday,
-    village,
+    value,
     reserve,
-    "grand-cru": grandCru,
+    flagship,
   };
 }
 

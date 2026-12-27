@@ -12,6 +12,7 @@ import {
   pairDishSchema,
   swapBarIngredientSchema,
 } from "./schemas.js";
+import { normalizeTier } from "./lib/tiers.js";
 import type { DishInput } from "./types.js";
 
 export const SERVER_NAME = "cellar-and-shaker-mcp";
@@ -157,7 +158,7 @@ function toDish(args: {
   sweetness: number;
   umami: number;
   weight: number;
-  budgetTier?: DishInput["budgetTier"];
+  budgetTier?: DishInput["budgetTier"] | string;
   colorPreference?: DishInput["colorPreference"];
 }): DishInput {
   const dish: DishInput = {
@@ -171,7 +172,8 @@ function toDish(args: {
     umami: args.umami,
     weight: args.weight,
   };
-  if (args.budgetTier) dish.budgetTier = args.budgetTier;
+  const budgetTier = typeof args.budgetTier === "string" ? normalizeTier(args.budgetTier) : args.budgetTier;
+  if (budgetTier) dish.budgetTier = budgetTier;
   if (args.colorPreference) dish.colorPreference = args.colorPreference;
   return dish;
 }

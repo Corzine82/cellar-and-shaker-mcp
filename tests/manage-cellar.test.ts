@@ -54,7 +54,7 @@ describe("manage_cellar", () => {
           region: "Mosel",
           vintage: 2022,
           quantity: 3,
-          qualityTier: "village",
+          qualityTier: "reserve",
         },
       },
       cellarPath,

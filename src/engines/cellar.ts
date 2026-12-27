@@ -5,13 +5,13 @@ import { randomUUID } from "node:crypto";
 import { lookupVarietal } from "./varietal.js";
 import { pairDish, scoreBottleAgainstDish } from "./pairing.js";
 import { assessDrinkingWindow, isDrinkingNow } from "../lib/drinking-window.js";
-import type {
-  CellarBottle,
-  CellarFile,
-  DishInput,
-  DrinkingStatus,
-  QualityTier,
-} from "../types.js";
+import {
+  DEFAULT_TIER,
+  normalizeTier,
+  tierLabel,
+  type QualityTier,
+} from "../lib/tiers.js";
+import type { CellarBottle, CellarFile, DishInput, DrinkingStatus } from "../types.js";
 
 export type CellarAction = "add" | "remove" | "list" | "recommend_for_dish" | "drinking_now";
 
@@ -24,7 +24,7 @@ export interface ManageCellarInput {
     vintage?: number;
     quantity?: number;
     notes?: string;
-    qualityTier?: QualityTier;
+    qualityTier?: QualityTier | string;
   };
   bottleId?: string;
   quantity?: number;
@@ -36,6 +36,7 @@ export interface CellarBottleView extends CellarBottle {
   drinkingStatus?: DrinkingStatus;
   drinkingSummary?: string;
   matchedVarietal?: string;
+  qualityTierLabel?: string;
 }
 
 export function defaultCellarPath(): string {
@@ -75,7 +76,8 @@ async function addBottle(input: ManageCellarInput, cellarPath: string): Promise<
   if (input.bottle.region) bottle.region = input.bottle.region;
   if (input.bottle.vintage !== undefined) bottle.vintage = input.bottle.vintage;
   if (input.bottle.notes) bottle.notes = input.bottle.notes;
-  if (input.bottle.qualityTier) bottle.qualityTier = input.bottle.qualityTier;
+  const qualityTier = normalizeTier(input.bottle.qualityTier);
+  if (qualityTier) bottle.qualityTier = qualityTier;
 
   cellar.bottles.push(bottle);
   await writeCellar(cellarPath, cellar);
@@ -185,7 +187,12 @@ async function recommendForDish(input: ManageCellarInput, cellarPath: string): P
 }
 
 function decorateBottle(bottle: CellarBottle, currentYear?: number): CellarBottleView {
+  const qualityTier = normalizeTier(bottle.qualityTier) ?? (bottle.qualityTier ? DEFAULT_TIER : undefined);
   const view: CellarBottleView = { ...bottle };
+  if (qualityTier) {
+    view.qualityTier = qualityTier;
+    view.qualityTierLabel = tierLabel(qualityTier);
+  }
   const varietal = lookupVarietal(bottle.wine);
   if (varietal) {
     view.matchedVarietal = varietal.name;
@@ -193,8 +200,8 @@ function decorateBottle(bottle: CellarBottle, currentYear?: number): CellarBottl
   if (bottle.vintage !== undefined && varietal) {
     const assessment = assessDrinkingWindow(
       bottle.vintage,
-      varietal.drinkingWindowYears[bottle.qualityTier ?? "village"],
-      bottle.qualityTier ?? "village",
+      varietal.drinkingWindowYears[qualityTier ?? DEFAULT_TIER],
+      qualityTier ?? DEFAULT_TIER,
       currentYear,
     );
     view.drinkingStatus = assessment.status;
@@ -210,7 +217,7 @@ export async function readCellar(cellarPath: string): Promise<CellarFile> {
     if (!parsed || !Array.isArray(parsed.bottles)) {
       return { version: 1, bottles: [] };
     }
-    return { version: 1, bottles: parsed.bottles };
+    return { version: 1, bottles: parsed.bottles.map(normalizeBottleRecord) };
   } catch (error) {
     if (isNotFound(error)) {
       return { version: 1, bottles: [] };
@@ -225,6 +232,12 @@ export async function writeCellar(cellarPath: string, cellar: CellarFile): Promi
   const payload = `${JSON.stringify(cellar, null, 2)}\n`;
   await writeFile(tempPath, payload, "utf8");
   await rename(tempPath, cellarPath);
+}
+
+function normalizeBottleRecord(bottle: CellarBottle): CellarBottle {
+  const qualityTier = normalizeTier(bottle.qualityTier);
+  if (!qualityTier || qualityTier === bottle.qualityTier) return bottle;
+  return { ...bottle, qualityTier };
 }
 
 function isNotFound(error: unknown): boolean {

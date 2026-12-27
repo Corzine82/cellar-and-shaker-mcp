@@ -26,7 +26,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 60,
     drinkingWindowYears: windows(
       window(2, 3, 6, 8),
-      window(3, 5, 10, 14),
       window(5, 8, 15, 22),
       window(7, 10, 18, 28),
     ),
@@ -52,7 +51,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 30,
     drinkingWindowYears: windows(
       window(1, 2, 4, 6),
-      window(2, 4, 8, 12),
       window(4, 6, 12, 18),
       window(5, 8, 14, 22),
     ),
@@ -78,7 +76,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 1, 3, 4),
-      window(1, 2, 4, 6),
       window(1, 2, 5, 8),
       window(2, 3, 6, 10),
     ),
@@ -104,7 +101,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 60,
     drinkingWindowYears: windows(
       window(2, 3, 6, 8),
-      window(3, 5, 10, 15),
       window(5, 8, 15, 22),
       window(7, 10, 18, 28),
     ),
@@ -130,7 +126,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 30,
     drinkingWindowYears: windows(
       window(1, 2, 4, 6),
-      window(2, 3, 7, 10),
       window(3, 5, 10, 14),
       window(4, 6, 12, 16),
     ),
@@ -140,7 +135,7 @@ export const MORE_VARIETALS: VarietalProfile[] = [
   {
     id: "cotes-du-rhone",
     name: "Côtes du Rhône",
-    aliases: ["cotes du rhone", "cdr", "gsm", "rhone blend", "southern rhone"],
+    aliases: ["cotes du rhone", "cdr", "gsm", "rhone blend", "southern rhone", "garrigue"],
     kind: "style",
     color: "red",
     body: 3,
@@ -149,14 +144,13 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     sweetness: 0,
     alcoholRange: { min: 13, max: 14.5 },
     oakTypical: "light",
-    keyAromatics: ["raspberry", "black pepper", "garrigue", "olive", "plum"],
+    keyAromatics: ["raspberry", "black pepper", "wild herbs", "olive", "plum"],
     benchmarkRegions: ["Côtes du Rhône", "Côtes du Rhône-Villages"],
     servingTemp: temp(60, 64),
     glassware: BORDEAUX_GLASS,
     decantMinutes: 20,
     drinkingWindowYears: windows(
       window(1, 1, 3, 5),
-      window(1, 2, 5, 8),
       window(2, 4, 8, 12),
       window(3, 5, 10, 15),
     ),
@@ -166,7 +160,7 @@ export const MORE_VARIETALS: VarietalProfile[] = [
   {
     id: "chateauneuf-du-pape",
     name: "Châteauneuf-du-Pape",
-    aliases: ["chateauneuf du pape", "cdp", "chateauneuf", "châteauneuf"],
+    aliases: ["chateauneuf du pape", "cdp", "chateauneuf", "châteauneuf", "garrigue"],
     kind: "style",
     color: "red",
     body: 5,
@@ -175,14 +169,13 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     sweetness: 0,
     alcoholRange: { min: 14, max: 16 },
     oakTypical: "moderate",
-    keyAromatics: ["kirsch", "garrigue", "leather", "black pepper", "dried herbs"],
+    keyAromatics: ["cherry", "wild herbs", "leather", "black pepper", "dried herbs"],
     benchmarkRegions: ["Châteauneuf-du-Pape"],
     servingTemp: temp(60, 65),
     glassware: BURGUNDY_GLASS,
     decantMinutes: 45,
     drinkingWindowYears: windows(
       window(2, 3, 6, 8),
-      window(3, 5, 10, 15),
       window(5, 8, 15, 22),
       window(7, 10, 18, 30),
     ),
@@ -208,7 +201,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 10,
     drinkingWindowYears: windows(
       window(0, 1, 3, 4),
-      window(1, 2, 4, 6),
       window(1, 2, 5, 8),
       window(2, 3, 6, 10),
     ),
@@ -234,7 +226,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 20,
     drinkingWindowYears: windows(
       window(1, 1, 4, 6),
-      window(2, 3, 6, 10),
       window(3, 5, 10, 14),
       window(4, 6, 12, 16),
     ),
@@ -260,7 +251,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 60,
     drinkingWindowYears: windows(
       window(2, 3, 6, 8),
-      window(4, 6, 12, 18),
       window(6, 10, 18, 28),
       window(8, 12, 22, 35),
     ),
@@ -286,7 +276,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 20,
     drinkingWindowYears: windows(
       window(1, 1, 4, 6),
-      window(2, 3, 6, 10),
       window(3, 5, 10, 14),
       window(4, 6, 12, 16),
     ),
@@ -312,7 +301,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 45,
     drinkingWindowYears: windows(
       window(3, 4, 8, 12),
-      window(4, 6, 12, 18),
       window(6, 10, 18, 28),
       window(8, 12, 22, 35),
     ),
@@ -338,7 +326,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 15,
     drinkingWindowYears: windows(
       window(0, 1, 3, 5),
-      window(1, 2, 5, 8),
       window(2, 4, 8, 12),
       window(3, 5, 10, 15),
     ),
@@ -364,7 +351,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 15,
     drinkingWindowYears: windows(
       window(1, 1, 4, 6),
-      window(2, 3, 6, 10),
       window(3, 5, 10, 14),
       window(4, 6, 12, 16),
     ),
@@ -390,7 +376,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 20,
     drinkingWindowYears: windows(
       window(1, 2, 4, 6),
-      window(2, 4, 8, 12),
       window(4, 6, 12, 18),
       window(5, 8, 14, 22),
     ),
@@ -416,7 +401,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 10,
     drinkingWindowYears: windows(
       window(0, 1, 3, 5),
-      window(1, 2, 4, 7),
       window(2, 3, 6, 10),
       window(3, 4, 8, 12),
     ),
@@ -442,7 +426,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 45,
     drinkingWindowYears: windows(
       window(2, 3, 6, 8),
-      window(3, 5, 10, 15),
       window(5, 8, 15, 22),
       window(7, 10, 18, 28),
     ),
@@ -468,12 +451,11 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(1, 1, 4, 6),
-      window(2, 3, 7, 10),
       window(3, 5, 10, 15),
       window(4, 6, 12, 18),
     ),
     pairingStyleId: "viognier",
-    notes: "Full, low-acid Rhône white, often blended with Roussanne. Top Hermitage blanc can age.",
+    notes: "Full, low-acid Rhône white, often blended with Roussanne. Top white Hermitage can age.",
   },
   {
     id: "roussanne",
@@ -494,7 +476,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(1, 1, 4, 6),
-      window(2, 3, 7, 10),
       window(3, 5, 10, 15),
       window(4, 6, 12, 18),
     ),
@@ -520,7 +501,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 0, 2, 3),
-      window(0, 1, 3, 5),
       window(1, 2, 4, 6),
       window(1, 2, 5, 8),
     ),
@@ -546,7 +526,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 1, 3, 5),
-      window(1, 2, 5, 8),
       window(2, 4, 8, 12),
       window(3, 5, 10, 15),
     ),
@@ -572,7 +551,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 0, 2, 3),
-      window(0, 1, 3, 5),
       window(1, 2, 4, 6),
       window(1, 2, 5, 8),
     ),
@@ -598,7 +576,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 0, 2, 4),
-      window(0, 1, 3, 5),
       window(1, 2, 5, 8),
       window(2, 3, 6, 10),
     ),
@@ -624,12 +601,11 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 0, 2, 3),
-      window(0, 1, 3, 5),
       window(1, 2, 5, 8),
       window(2, 3, 6, 10),
     ),
     pairingStyleId: "muscadet",
-    notes: "Melon de Bourgogne from the Loire estuary. Sur lie aging adds texture; oysters are the classic partner.",
+    notes: "Melon de Bourgogne from the Loire estuary. Aging on the lees adds texture; oysters are the classic partner.",
   },
   {
     id: "picpoul",
@@ -650,7 +626,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 0, 2, 3),
-      window(0, 1, 2, 3),
       window(0, 1, 3, 4),
       window(1, 2, 3, 5),
     ),
@@ -676,7 +651,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(1, 2, 4, 6),
-      window(2, 4, 8, 12),
       window(4, 6, 12, 20),
       window(6, 8, 16, 25),
     ),
@@ -702,7 +676,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(2, 3, 8, 12),
-      window(3, 5, 12, 20),
       window(5, 8, 20, 35),
       window(8, 12, 30, 50),
     ),
@@ -729,7 +702,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     drinkingWindowYears: windows(
       window(0, 0, 1, 2),
       window(0, 0, 2, 3),
-      window(0, 0, 2, 3),
       window(0, 1, 2, 3),
     ),
     pairingStyleId: "muscadet",
@@ -754,7 +726,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 0, 5, 10),
-      window(0, 1, 8, 15),
       window(0, 2, 12, 20),
       window(0, 2, 15, 25),
     ),
@@ -780,7 +751,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 0, 8, 15),
-      window(0, 1, 12, 20),
       window(0, 2, 15, 25),
       window(0, 2, 20, 30),
     ),
@@ -806,7 +776,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 1, 10, 20),
-      window(0, 2, 20, 40),
       window(0, 5, 30, 60),
       window(0, 8, 40, 80),
     ),
@@ -832,7 +801,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 0, 1, 2),
-      window(0, 0, 2, 3),
       window(0, 1, 2, 3),
       window(0, 1, 3, 4),
     ),
@@ -858,7 +826,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 1, 3, 4),
-      window(1, 2, 4, 6),
       window(1, 2, 5, 8),
       window(2, 3, 6, 10),
     ),
@@ -884,7 +851,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 1, 3, 4),
-      window(1, 2, 4, 6),
       window(2, 3, 6, 10),
       window(3, 4, 8, 12),
     ),
@@ -910,7 +876,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 1, 3, 5),
-      window(1, 2, 5, 8),
       window(2, 4, 8, 12),
       window(3, 5, 10, 14),
     ),
@@ -936,7 +901,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 1, 3, 4),
-      window(1, 2, 4, 6),
       window(1, 2, 5, 8),
       window(2, 3, 6, 10),
     ),
@@ -962,7 +926,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 0, 2, 3),
-      window(0, 1, 3, 5),
       window(1, 2, 4, 6),
       window(1, 2, 5, 8),
     ),
@@ -988,7 +951,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 0, 2, 3),
-      window(0, 1, 3, 5),
       window(1, 2, 4, 6),
       window(1, 2, 5, 8),
     ),
@@ -1014,7 +976,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 1, 3, 5),
-      window(1, 2, 4, 7),
       window(2, 3, 6, 10),
       window(3, 4, 8, 12),
     ),
@@ -1040,7 +1001,6 @@ export const MORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(1, 2, 5, 8),
-      window(2, 4, 8, 12),
       window(3, 6, 12, 18),
       window(5, 8, 15, 25),
     ),

@@ -2,12 +2,13 @@ import { VARIETALS } from "../data/varietals.js";
 import { assessDrinkingWindow, type DrinkingWindowAssessment } from "../lib/drinking-window.js";
 import { findBestMatch, findBestMatches, normalizeQuery, rankClosest } from "../lib/fuzzy.js";
 import { formatTempRange } from "../lib/units.js";
-import type { QualityTier, VarietalProfile } from "../types.js";
+import { DEFAULT_TIER, normalizeTier, type QualityTier } from "../lib/tiers.js";
+import type { VarietalProfile } from "../types.js";
 
 export interface InspectVarietalInput {
   query: string;
   vintage?: number;
-  qualityTier?: QualityTier;
+  qualityTier?: QualityTier | string;
   currentYear?: number;
 }
 
@@ -34,7 +35,7 @@ export class VarietalLookupError extends Error {
 }
 
 export function inspectVarietal(input: InspectVarietalInput): InspectVarietalResult {
-  const qualityTier = input.qualityTier ?? "village";
+  const qualityTier = normalizeTier(input.qualityTier) ?? DEFAULT_TIER;
   const hit = findBestMatch(input.query, VARIETALS);
   if (!hit) {
     const suggestions = rankClosest(input.query, VARIETALS, 8).map((entry) => entry.item.name);

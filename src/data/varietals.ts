@@ -27,7 +27,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 1, 3, 5),
-      window(1, 2, 6, 10),
       window(2, 4, 10, 15),
       window(3, 6, 15, 25),
     ),
@@ -53,7 +52,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 0, 2, 3),
-      window(0, 1, 3, 5),
       window(1, 2, 5, 8),
       window(2, 3, 8, 12),
     ),
@@ -79,7 +77,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 1, 4, 6),
-      window(1, 3, 8, 12),
       window(3, 6, 15, 25),
       window(5, 8, 20, 35),
     ),
@@ -105,7 +102,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 0, 2, 3),
-      window(0, 1, 3, 5),
       window(1, 2, 5, 8),
       window(2, 3, 6, 10),
     ),
@@ -131,7 +127,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 0, 2, 4),
-      window(0, 1, 3, 6),
       window(1, 2, 5, 8),
       window(2, 3, 6, 10),
     ),
@@ -157,7 +152,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 1, 3, 5),
-      window(1, 3, 8, 12),
       window(3, 6, 15, 25),
       window(5, 8, 20, 35),
     ),
@@ -183,7 +177,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 1, 3, 5),
-      window(1, 2, 5, 8),
       window(2, 3, 8, 12),
       window(3, 5, 10, 15),
     ),
@@ -209,7 +202,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 1, 3, 4),
-      window(0, 1, 4, 6),
       window(1, 2, 5, 8),
       window(2, 3, 6, 10),
     ),
@@ -235,7 +227,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 1, 3, 5),
-      window(1, 2, 6, 10),
       window(2, 4, 10, 15),
       window(3, 5, 12, 20),
     ),
@@ -261,7 +252,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 1, 4, 6),
-      window(2, 4, 10, 15),
       window(4, 8, 18, 25),
       window(6, 10, 25, 40),
     ),
@@ -287,7 +277,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 0, 2, 3),
-      window(0, 1, 3, 5),
       window(1, 2, 4, 6),
       window(1, 2, 5, 8),
     ),
@@ -313,7 +302,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 1, 3, 5),
-      window(1, 2, 6, 10),
       window(2, 4, 10, 15),
       window(3, 5, 12, 20),
     ),
@@ -339,7 +327,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 0, 2, 3),
-      window(0, 0, 3, 4),
       window(0, 1, 4, 6),
       window(1, 2, 6, 10),
     ),
@@ -365,7 +352,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 0, 2, 3),
-      window(0, 1, 3, 4),
       window(0, 1, 3, 5),
       window(1, 2, 4, 6),
     ),
@@ -391,12 +377,11 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 20,
     drinkingWindowYears: windows(
       window(1, 1, 3, 5),
-      window(2, 3, 7, 10),
       window(3, 5, 10, 15),
       window(5, 8, 15, 25),
     ),
     pairingStyleId: "pinot-noir",
-    notes: "Translucent, aromatic, and food-friendly. Grand cru Burgundy needs time.",
+    notes: "Translucent, aromatic, and food-friendly. Top Burgundy bottlings need time.",
   },
   {
     id: "cabernet-sauvignon",
@@ -417,7 +402,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 60,
     drinkingWindowYears: windows(
       window(1, 2, 4, 6),
-      window(3, 5, 10, 12),
       window(5, 8, 15, 20),
       window(7, 10, 20, 30),
     ),
@@ -443,7 +427,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 30,
     drinkingWindowYears: windows(
       window(1, 1, 4, 6),
-      window(2, 4, 8, 12),
       window(4, 6, 12, 18),
       window(5, 8, 15, 25),
     ),
@@ -469,7 +452,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 45,
     drinkingWindowYears: windows(
       window(1, 2, 4, 6),
-      window(2, 4, 8, 12),
       window(4, 7, 14, 20),
       window(6, 10, 18, 30),
     ),
@@ -495,7 +477,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 30,
     drinkingWindowYears: windows(
       window(1, 1, 4, 6),
-      window(2, 3, 8, 12),
       window(3, 5, 12, 18),
       window(5, 8, 15, 25),
     ),
@@ -521,7 +502,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 30,
     drinkingWindowYears: windows(
       window(1, 2, 4, 6),
-      window(2, 4, 8, 12),
       window(4, 6, 12, 18),
       window(6, 10, 18, 30),
     ),
@@ -547,7 +527,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 90,
     drinkingWindowYears: windows(
       window(2, 3, 6, 8),
-      window(4, 6, 12, 18),
       window(6, 10, 18, 28),
       window(8, 12, 25, 40),
     ),
@@ -573,7 +552,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 30,
     drinkingWindowYears: windows(
       window(1, 2, 4, 6),
-      window(2, 4, 8, 12),
       window(4, 7, 14, 20),
       window(6, 10, 18, 30),
     ),
@@ -599,7 +577,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 30,
     drinkingWindowYears: windows(
       window(1, 1, 4, 6),
-      window(2, 3, 7, 10),
       window(3, 5, 10, 15),
       window(4, 6, 12, 18),
     ),
@@ -625,7 +602,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 20,
     drinkingWindowYears: windows(
       window(1, 1, 4, 6),
-      window(2, 3, 6, 10),
       window(3, 4, 8, 12),
       window(4, 6, 10, 15),
     ),
@@ -651,12 +627,11 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 0, 2, 3),
-      window(0, 1, 4, 6),
       window(1, 3, 8, 12),
       window(2, 4, 10, 15),
     ),
     pairingStyleId: "beaujolais",
-    notes: "Chillable, juicy, and low in tannin. Cru Beaujolais can age.",
+    notes: "Chillable, juicy, and low in tannin. Named Beaujolais crus can age.",
   },
   {
     id: "barbera",
@@ -677,7 +652,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 15,
     drinkingWindowYears: windows(
       window(1, 1, 4, 6),
-      window(2, 3, 7, 10),
       window(3, 5, 10, 14),
       window(4, 6, 12, 18),
     ),
@@ -703,7 +677,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 60,
     drinkingWindowYears: windows(
       window(2, 3, 6, 8),
-      window(3, 5, 10, 15),
       window(5, 8, 15, 22),
       window(7, 10, 20, 30),
     ),
@@ -729,7 +702,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 20,
     drinkingWindowYears: windows(
       window(1, 1, 4, 6),
-      window(2, 3, 7, 10),
       window(3, 5, 10, 15),
       window(5, 8, 14, 22),
     ),
@@ -755,7 +727,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 30,
     drinkingWindowYears: windows(
       window(1, 2, 4, 6),
-      window(2, 3, 7, 10),
       window(3, 5, 10, 14),
       window(4, 6, 12, 16),
     ),
@@ -781,7 +752,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 60,
     drinkingWindowYears: windows(
       window(2, 3, 6, 8),
-      window(3, 5, 10, 14),
       window(4, 7, 14, 20),
       window(6, 8, 16, 25),
     ),
@@ -807,7 +777,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 45,
     drinkingWindowYears: windows(
       window(2, 3, 6, 8),
-      window(3, 5, 10, 15),
       window(5, 8, 15, 22),
       window(7, 10, 20, 30),
     ),
@@ -833,12 +802,11 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(1, 2, 4, 6),
-      window(2, 3, 6, 10),
       window(3, 5, 12, 18),
       window(5, 8, 15, 25),
     ),
     pairingStyleId: "brut-sparkling",
-    notes: "Traditional-method sparkling from Champagne. Vintage and prestige cuvées age; NV is usually ready on release.",
+    notes: "Traditional-method sparkling from Champagne. Vintage and prestige bottlings age; NV is usually ready on release.",
   },
   {
     id: "prosecco",
@@ -859,7 +827,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 0, 1, 2),
-      window(0, 0, 2, 3),
       window(0, 0, 2, 3),
       window(0, 1, 3, 4),
     ),
@@ -885,7 +852,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 1, 3, 4),
-      window(1, 2, 5, 8),
       window(2, 4, 8, 12),
       window(3, 5, 10, 15),
     ),
@@ -911,12 +877,11 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(1, 1, 3, 5),
-      window(2, 3, 7, 10),
       window(3, 5, 12, 18),
       window(5, 8, 15, 25),
     ),
     pairingStyleId: "chablis",
-    notes: "Unoaked Chardonnay from northern Burgundy. Grand cru Chablis can age like a fine white Burgundy.",
+    notes: "Unoaked Chardonnay from northern Burgundy. Top Chablis can age like a fine white Burgundy.",
   },
   {
     id: "barolo",
@@ -937,7 +902,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 120,
     drinkingWindowYears: windows(
       window(4, 6, 10, 14),
-      window(5, 8, 15, 22),
       window(7, 10, 20, 30),
       window(8, 12, 25, 40),
     ),
@@ -963,7 +927,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 30,
     drinkingWindowYears: windows(
       window(1, 2, 4, 6),
-      window(2, 4, 8, 12),
       window(4, 6, 12, 18),
       window(6, 8, 15, 25),
     ),
@@ -989,7 +952,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 30,
     drinkingWindowYears: windows(
       window(0, 1, 5, 8),
-      window(2, 4, 12, 20),
       window(5, 10, 25, 40),
       window(10, 15, 35, 50),
     ),
@@ -1015,7 +977,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(1, 2, 6, 10),
-      window(3, 5, 12, 20),
       window(5, 8, 20, 35),
       window(8, 12, 30, 50),
     ),
@@ -1041,7 +1002,6 @@ const CORE_VARIETALS: VarietalProfile[] = [
     decantMinutes: 0,
     drinkingWindowYears: windows(
       window(0, 0, 1, 2),
-      window(0, 0, 2, 3),
       window(0, 1, 2, 3),
       window(0, 1, 3, 4),
     ),

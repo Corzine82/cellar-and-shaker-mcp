@@ -1,7 +1,7 @@
 import { WINE_STYLES } from "../data/wine-styles.js";
+import { normalizeTier, TIER_RANK, tierLabel, type BudgetTier } from "../lib/tiers.js";
 import { clamp, formatTempRange, round } from "../lib/units.js";
 import type {
-  BudgetTier,
   ColorPreference,
   DishInput,
   PairingMatch,
@@ -16,18 +16,13 @@ interface StyleScore {
   clashWarnings: string[];
 }
 
-const BUDGET_RANK: Record<BudgetTier, number> = {
-  everyday: 1,
-  mid: 2,
-  premium: 3,
-};
-
 export function pairDish(dish: DishInput, limit = 5): PairingResult {
-  const scored = WINE_STYLES.map((style) => scoreStyle(dish, style)).sort(
+  const normalizedDish = normalizeDishBudget(dish);
+  const scored = WINE_STYLES.map((style) => scoreStyle(normalizedDish, style)).sort(
     (a, b) => b.fitScore - a.fitScore || a.style.name.localeCompare(b.style.name),
   );
 
-  const preferred = scored.filter((entry) => matchesColor(entry.style, dish.colorPreference));
+  const preferred = scored.filter((entry) => matchesColor(entry.style, normalizedDish.colorPreference));
   const pool = preferred.length > 0 ? preferred : scored;
 
   const matches = pool.slice(0, limit).map(toMatch);
@@ -41,7 +36,7 @@ export function pairDish(dish: DishInput, limit = 5): PairingResult {
       clashWarnings: entry.clashWarnings,
     }));
 
-  return { dish, matches, notableClashes };
+  return { dish: normalizedDish, matches, notableClashes };
 }
 
 export function scoreStyle(dish: DishInput, style: WineStyle): StyleScore {
@@ -144,8 +139,8 @@ export function scoreStyle(dish: DishInput, style: WineStyle): StyleScore {
   }
 
   if (dish.budgetTier) {
-    const wineRank = BUDGET_RANK[style.typicalBudget];
-    const dishRank = BUDGET_RANK[dish.budgetTier];
+    const wineRank = TIER_RANK[style.typicalBudget];
+    const dishRank = TIER_RANK[dish.budgetTier];
     if (wineRank > dishRank + 1) {
       score -= 8;
     }
@@ -174,7 +169,16 @@ function toMatch(entry: StyleScore): PairingMatch {
     },
     glassware: entry.style.glassware,
     examples: entry.style.examples,
+    typicalBudget: entry.style.typicalBudget,
+    typicalBudgetLabel: tierLabel(entry.style.typicalBudget),
   };
+}
+
+function normalizeDishBudget(dish: DishInput): DishInput {
+  if (!dish.budgetTier) return dish;
+  const budgetTier = normalizeTier(String(dish.budgetTier));
+  if (!budgetTier || budgetTier === dish.budgetTier) return dish;
+  return { ...dish, budgetTier };
 }
 
 function matchesColor(style: WineStyle, preference: ColorPreference | undefined): boolean {

@@ -18,7 +18,7 @@ Most "AI sommelier" tools improvise. This one does not. Every tool runs a real l
 
 ### `pair_dish`
 
-Ranks wine styles for a dish. Inputs include `dishName`, `proteinOrBase`, `sauceOrPrep`, and 1–5 / 0–5 scores for fat, acid, heat, sweetness, umami, and weight. Optional `budgetTier` and `colorPreference` narrow the field.
+Ranks wine styles for a dish. Inputs include `dishName`, `proteinOrBase`, `sauceOrPrep`, and 1–5 / 0–5 scores for fat, acid, heat, sweetness, umami, and weight. Optional `budgetTier` (`value`, `reserve`, `flagship`) and `colorPreference` narrow the field.
 
 The engine applies classic enology rules:
 
@@ -34,7 +34,15 @@ Each match includes a numeric fit score, a short "why it works" note, clash warn
 
 Looks up about 80 grapes and classic styles with fuzzy alias matching (`Cab`, `Shiraz`, `Albariño`, `Petit Verdot`, `CdP`, `Champagne`, `Barolo`, `Chablis`). Minor typos resolve when the match is close; otherwise the tool returns the nearest catalog names ranked by similarity. The profile includes color, body, acidity, tannin, alcohol range, oak, aromatics, benchmark regions, serving temperature, glassware, decant time, and drinking windows by quality tier.
 
-Pass `vintage` and optional `qualityTier` (`everyday`, `village`, `reserve`, `grand-cru`) to classify the bottle as `too-young`, `entering-window`, `peak`, `mature`, or `past-peak` relative to the current year.
+Pass `vintage` and optional `qualityTier` to classify the bottle as `too-young`, `entering-window`, `peak`, `mature`, or `past-peak` relative to the current year. Canonical tiers are:
+
+| Key | Label |
+| --- | --- |
+| `value` | Value (Under $25) |
+| `reserve` | Reserve ($25–$60) |
+| `flagship` | Flagship ($60+) |
+
+Legacy aliases still work, case-insensitive and trimmed: `everyday` → `value`; `village` and `mid` → `reserve`; `grand-cru`, `grandCru`, and `premium` → `flagship`. The same tiers are used for `budgetTier` on `pair_dish`.
 
 ### `balance_cocktail`
 
@@ -172,6 +180,7 @@ On Windows, escape backslashes in paths (`C:\\Users\\you\\cellar-and-shaker-mcp\
 - "Pair a wine with spicy Thai green curry: chicken, coconut chili sauce, fat 3, acid 2, heat 4, sweetness 2, umami 3, weight 3."
 - "What should I open with a ribeye and peppercorn sauce if I want a red?"
 - "Inspect Cabernet Sauvignon, vintage 2016, reserve tier. Is it drinking now?"
+- "Inspect Barolo, vintage 2016, flagship tier, and tell me the drinking window."
 - "Look up Albariño and tell me serving temperature and glassware."
 - "Balance a Daiquiri: 2 oz white rum, 0.75 oz lime juice, 0.75 oz simple syrup, shaken."
 - "Is this Negroni in balance if I stir equal parts gin, Campari, and sweet vermouth?"

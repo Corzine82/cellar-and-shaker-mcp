@@ -16,7 +16,7 @@ export const WINE_STYLES: WineStyle[] = [
     aromatics: ["lemon", "sea spray", "green apple"],
     servingTemp: temp(45, 50),
     glassware: "White wine glass",
-    typicalBudget: "everyday",
+    typicalBudget: "value",
     examples: ["Muscadet Sèvre et Maine", "Picpoul de Pinet"],
   },
   {
@@ -33,7 +33,7 @@ export const WINE_STYLES: WineStyle[] = [
     aromatics: ["pear", "citrus", "almond"],
     servingTemp: temp(45, 50),
     glassware: "White wine glass",
-    typicalBudget: "everyday",
+    typicalBudget: "value",
     examples: ["Alto Adige Pinot Grigio", "Friuli Pinot Grigio"],
   },
   {
@@ -50,7 +50,7 @@ export const WINE_STYLES: WineStyle[] = [
     aromatics: ["grapefruit", "gooseberry", "cut grass", "passion fruit"],
     servingTemp: temp(45, 50),
     glassware: "White wine glass",
-    typicalBudget: "everyday",
+    typicalBudget: "value",
     examples: ["Sancerre", "Marlborough Sauvignon Blanc"],
   },
   {
@@ -67,7 +67,7 @@ export const WINE_STYLES: WineStyle[] = [
     aromatics: ["lime", "peach", "saline", "white flowers"],
     servingTemp: temp(45, 50),
     glassware: "White wine glass",
-    typicalBudget: "mid",
+    typicalBudget: "reserve",
     examples: ["Rías Baixas Albariño"],
   },
   {
@@ -84,7 +84,7 @@ export const WINE_STYLES: WineStyle[] = [
     aromatics: ["lime", "green apple", "slate", "white peach"],
     servingTemp: temp(45, 50),
     glassware: "Aromatic white glass",
-    typicalBudget: "mid",
+    typicalBudget: "reserve",
     examples: ["Alsace Riesling", "Clare Valley Riesling", "Mosel trocken"],
   },
   {
@@ -101,7 +101,7 @@ export const WINE_STYLES: WineStyle[] = [
     aromatics: ["apricot", "lime", "honey", "petrol"],
     servingTemp: temp(45, 50),
     glassware: "Aromatic white glass",
-    typicalBudget: "mid",
+    typicalBudget: "reserve",
     examples: ["Mosel Kabinett", "German Spätlese", "Washington Riesling"],
   },
   {
@@ -118,7 +118,7 @@ export const WINE_STYLES: WineStyle[] = [
     aromatics: ["white pepper", "lentil", "citrus", "green apple"],
     servingTemp: temp(45, 50),
     glassware: "White wine glass",
-    typicalBudget: "mid",
+    typicalBudget: "reserve",
     examples: ["Wachau Federspiel", "Kamptal Grüner Veltliner"],
   },
   {
@@ -135,7 +135,7 @@ export const WINE_STYLES: WineStyle[] = [
     aromatics: ["lemon", "oyster shell", "green apple", "wet stone"],
     servingTemp: temp(48, 52),
     glassware: "White wine glass",
-    typicalBudget: "mid",
+    typicalBudget: "reserve",
     examples: ["Chablis", "Mâcon-Villages", "unoaked Chardonnay"],
   },
   {
@@ -152,7 +152,7 @@ export const WINE_STYLES: WineStyle[] = [
     aromatics: ["baked apple", "vanilla", "butter", "hazelnut"],
     servingTemp: temp(50, 55),
     glassware: "White Burgundy glass",
-    typicalBudget: "premium",
+    typicalBudget: "flagship",
     examples: ["Meursault", "Napa Chardonnay", "Sonoma Coast Chardonnay"],
   },
   {
@@ -169,7 +169,7 @@ export const WINE_STYLES: WineStyle[] = [
     aromatics: ["apricot", "honeysuckle", "peach", "violet"],
     servingTemp: temp(48, 54),
     glassware: "White wine glass",
-    typicalBudget: "mid",
+    typicalBudget: "reserve",
     examples: ["Condrieu", "California Viognier"],
   },
   {
@@ -186,7 +186,7 @@ export const WINE_STYLES: WineStyle[] = [
     aromatics: ["lychee", "rose", "ginger", "grapefruit"],
     servingTemp: temp(46, 52),
     glassware: "Aromatic white glass",
-    typicalBudget: "mid",
+    typicalBudget: "reserve",
     examples: ["Alsace Gewurztraminer", "Alto Adige Gewürztraminer"],
   },
   {
@@ -203,7 +203,7 @@ export const WINE_STYLES: WineStyle[] = [
     aromatics: ["strawberry", "citrus", "herbs", "watermelon"],
     servingTemp: temp(46, 52),
     glassware: "White wine glass",
-    typicalBudget: "everyday",
+    typicalBudget: "value",
     examples: ["Côtes de Provence", "Bandol rosé"],
   },
   {
@@ -220,7 +220,7 @@ export const WINE_STYLES: WineStyle[] = [
     aromatics: ["citrus", "brioche", "green apple", "chalk"],
     servingTemp: temp(43, 48),
     glassware: "Tulip flute or white wine glass",
-    typicalBudget: "premium",
+    typicalBudget: "flagship",
     examples: ["Champagne Brut", "Cava Reserva", "Franciacorta"],
   },
   {
@@ -237,7 +237,7 @@ export const WINE_STYLES: WineStyle[] = [
     aromatics: ["pear", "honey", "citrus", "biscuit"],
     servingTemp: temp(43, 48),
     glassware: "Tulip flute",
-    typicalBudget: "mid",
+    typicalBudget: "reserve",
     examples: ["Demi-sec Champagne", "Moscato d'Asti"],
   },
   {
@@ -254,7 +254,7 @@ export const WINE_STYLES: WineStyle[] = [
     aromatics: ["red cherry", "banana", "violet", "cranberry"],
     servingTemp: temp(54, 58),
     glassware: "Burgundy glass",
-    typicalBudget: "everyday",
+    typicalBudget: "value",
     examples: ["Beaujolais-Villages", "Morgon", "Fleurie"],
   },
   {
@@ -271,8 +271,8 @@ export const WINE_STYLES: WineStyle[] = [
     aromatics: ["red cherry", "raspberry", "forest floor", "rose"],
     servingTemp: temp(54, 60),
     glassware: "Burgundy glass",
-    typicalBudget: "mid",
-    examples: ["Burgundy village", "Willamette Pinot Noir", "Central Otago"],
+    typicalBudget: "reserve",
+    examples: ["Burgundy", "Willamette Pinot Noir", "Central Otago"],
   },
   {
     id: "barbera",
@@ -288,7 +288,7 @@ export const WINE_STYLES: WineStyle[] = [
     aromatics: ["sour cherry", "blackberry", "violet"],
     servingTemp: temp(58, 62),
     glassware: "Bordeaux glass",
-    typicalBudget: "everyday",
+    typicalBudget: "value",
     examples: ["Barbera d'Asti", "Barbera d'Alba"],
   },
   {
@@ -305,7 +305,7 @@ export const WINE_STYLES: WineStyle[] = [
     aromatics: ["sour cherry", "tomato leaf", "dried herbs", "leather"],
     servingTemp: temp(60, 64),
     glassware: "Bordeaux glass",
-    typicalBudget: "mid",
+    typicalBudget: "reserve",
     examples: ["Chianti Classico", "Brunello di Montalcino", "Rosso di Montalcino"],
   },
   {
@@ -322,7 +322,7 @@ export const WINE_STYLES: WineStyle[] = [
     aromatics: ["dried cherry", "leather", "vanilla", "dill"],
     servingTemp: temp(60, 64),
     glassware: "Bordeaux glass",
-    typicalBudget: "mid",
+    typicalBudget: "reserve",
     examples: ["Rioja Reserva", "Ribera del Duero"],
   },
   {
@@ -339,7 +339,7 @@ export const WINE_STYLES: WineStyle[] = [
     aromatics: ["plum", "black cherry", "cocoa", "bay leaf"],
     servingTemp: temp(60, 64),
     glassware: "Bordeaux glass",
-    typicalBudget: "everyday",
+    typicalBudget: "value",
     examples: ["Pomerol", "Washington Merlot", "Bordeaux rouge"],
   },
   {
@@ -356,7 +356,7 @@ export const WINE_STYLES: WineStyle[] = [
     aromatics: ["blackberry", "pepper", "olive", "smoke"],
     servingTemp: temp(60, 65),
     glassware: "Bordeaux glass",
-    typicalBudget: "mid",
+    typicalBudget: "reserve",
     examples: ["Northern Rhône Syrah", "Barossa Shiraz"],
   },
   {
@@ -373,7 +373,7 @@ export const WINE_STYLES: WineStyle[] = [
     aromatics: ["blackcurrant", "cedar", "graphite", "mint"],
     servingTemp: temp(60, 65),
     glassware: "Bordeaux glass",
-    typicalBudget: "premium",
+    typicalBudget: "flagship",
     examples: ["Left Bank Bordeaux", "Napa Cabernet", "Coonawarra Cabernet"],
   },
   {
@@ -390,7 +390,7 @@ export const WINE_STYLES: WineStyle[] = [
     aromatics: ["rose", "tar", "cherry", "truffle"],
     servingTemp: temp(60, 65),
     glassware: "Barolo / Burgundy glass",
-    typicalBudget: "premium",
+    typicalBudget: "flagship",
     examples: ["Barolo", "Barbaresco", "Langhe Nebbiolo"],
   },
   {
@@ -407,7 +407,7 @@ export const WINE_STYLES: WineStyle[] = [
     aromatics: ["plum", "blackberry", "cocoa", "violet"],
     servingTemp: temp(60, 65),
     glassware: "Bordeaux glass",
-    typicalBudget: "everyday",
+    typicalBudget: "value",
     examples: ["Mendoza Malbec", "Cahors"],
   },
   {
@@ -424,7 +424,7 @@ export const WINE_STYLES: WineStyle[] = [
     aromatics: ["bramble", "jam", "black pepper", "sweet spice"],
     servingTemp: temp(60, 65),
     glassware: "Bordeaux glass",
-    typicalBudget: "everyday",
+    typicalBudget: "value",
     examples: ["Lodi Zinfandel", "Primitivo di Manduria"],
   },
   {
@@ -441,7 +441,7 @@ export const WINE_STYLES: WineStyle[] = [
     aromatics: ["blackberry jam", "chocolate", "fig", "spice"],
     servingTemp: temp(60, 64),
     glassware: "Port glass",
-    typicalBudget: "premium",
+    typicalBudget: "flagship",
     examples: ["Vintage Port", "LBV Port"],
   },
   {
@@ -458,7 +458,7 @@ export const WINE_STYLES: WineStyle[] = [
     aromatics: ["apricot", "honey", "saffron", "marmalade"],
     servingTemp: temp(46, 52),
     glassware: "Small white wine glass",
-    typicalBudget: "premium",
+    typicalBudget: "flagship",
     examples: ["Sauternes", "Tokaji Aszú", "TBA Riesling"],
   },
   {
@@ -475,7 +475,7 @@ export const WINE_STYLES: WineStyle[] = [
     aromatics: ["caramel", "walnut", "dried fig", "orange peel"],
     servingTemp: temp(54, 60),
     glassware: "Port glass",
-    typicalBudget: "mid",
+    typicalBudget: "reserve",
     examples: ["10-year Tawny", "20-year Tawny"],
   },
 ];

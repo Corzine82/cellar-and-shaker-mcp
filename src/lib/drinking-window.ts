@@ -1,10 +1,12 @@
-import type { DrinkingStatus, DrinkingWindow, QualityTier } from "../types.js";
+import { tierLabel, type QualityTier } from "./tiers.js";
+import type { DrinkingStatus, DrinkingWindow } from "../types.js";
 
 export interface DrinkingWindowAssessment {
   vintage: number;
   currentYear: number;
   ageYears: number;
   qualityTier: QualityTier;
+  qualityTierLabel: string;
   window: DrinkingWindow;
   status: DrinkingStatus;
   summary: string;
@@ -38,6 +40,7 @@ export function assessDrinkingWindow(
     currentYear,
     ageYears,
     qualityTier,
+    qualityTierLabel: tierLabel(qualityTier),
     window,
     status,
     summary,

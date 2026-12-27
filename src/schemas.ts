@@ -1,4 +1,13 @@
 import { z } from "zod";
+import { normalizeTier } from "./lib/tiers.js";
+
+const tierSchema = z.preprocess((value) => {
+  if (value === undefined || value === null || value === "") return undefined;
+  if (typeof value !== "string") return value;
+  return normalizeTier(value) ?? value.trim();
+}, z.enum(["value", "reserve", "flagship"])).describe(
+  "Tier: value, reserve, or flagship. Legacy aliases everyday, village, mid, grand-cru, grandCru, and premium are accepted.",
+);
 
 const oneToFive = z.number().int().min(1).max(5);
 const zeroToFive = z.number().int().min(0).max(5);
@@ -13,7 +22,7 @@ export const dishSchema = z.object({
   sweetness: zeroToFive.describe("Dish sweetness from 0 to 5"),
   umami: zeroToFive.describe("Umami intensity from 0 to 5"),
   weight: oneToFive.describe("Overall weight/body of the dish from 1 (delicate) to 5 (heavy)"),
-  budgetTier: z.enum(["everyday", "mid", "premium"]).optional(),
+  budgetTier: tierSchema.optional(),
   colorPreference: z.enum(["red", "white", "rose", "sparkling", "any"]).optional(),
 });
 
@@ -27,7 +36,7 @@ export const inspectVarietalSchema = z.object({
     .min(1)
     .describe("Varietal or classic style, e.g. Pinot Noir, Cab, Riesling, Champagne, Barolo, Chablis"),
   vintage: z.number().int().min(1900).max(2100).optional(),
-  qualityTier: z.enum(["everyday", "village", "reserve", "grand-cru"]).optional(),
+  qualityTier: tierSchema.optional(),
 });
 
 export const cocktailIngredientSchema = z.object({
@@ -61,7 +70,7 @@ export const manageCellarSchema = z.object({
       vintage: z.number().int().min(1900).max(2100).optional(),
       quantity: z.number().int().positive().optional(),
       notes: z.string().optional(),
-      qualityTier: z.enum(["everyday", "village", "reserve", "grand-cru"]).optional(),
+      qualityTier: tierSchema.optional(),
     })
     .optional(),
   bottleId: z.string().optional(),

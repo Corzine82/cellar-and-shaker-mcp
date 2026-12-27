@@ -141,7 +141,7 @@ describe("inspect_varietal", () => {
     const past = inspectVarietal({
       query: "Prosecco",
       vintage: 2018,
-      qualityTier: "everyday",
+      qualityTier: "value",
       currentYear: 2026,
     });
     expect(past.drinkingWindow?.status).toBe("past-peak");

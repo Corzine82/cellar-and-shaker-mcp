@@ -1,6 +1,7 @@
 export type WineColor = "red" | "white" | "rose" | "sparkling" | "dessert" | "fortified";
 
-export type QualityTier = "everyday" | "village" | "reserve" | "grand-cru";
+export type { BudgetTier, QualityTier } from "./lib/tiers.js";
+import type { BudgetTier, QualityTier } from "./lib/tiers.js";
 
 export type DrinkingStatus =
   | "too-young"
@@ -8,8 +9,6 @@ export type DrinkingStatus =
   | "peak"
   | "mature"
   | "past-peak";
-
-export type BudgetTier = "everyday" | "mid" | "premium";
 
 export type ColorPreference = "red" | "white" | "rose" | "sparkling" | "any";
 
@@ -96,6 +95,8 @@ export interface PairingMatch {
   };
   glassware: string;
   examples: string[];
+  typicalBudget: BudgetTier;
+  typicalBudgetLabel: string;
 }
 
 export interface PairingResult {
