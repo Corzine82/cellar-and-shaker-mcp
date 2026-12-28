@@ -110,7 +110,7 @@ export interface PairingResult {
   }>;
 }
 
-export type VolumeUnit = "oz" | "ml";
+export type VolumeUnit = "oz" | "ml" | "dash" | "barspoon";
 
 export type CocktailMethod = "shaken" | "stirred" | "built" | "blended";
 
@@ -146,6 +146,139 @@ export interface CocktailIngredientInput {
   abv?: number;
   sugarPercent?: number;
   acidPercent?: number;
+}
+
+export type AvaProminence = "flagship" | "primary" | "notable";
+
+export interface AvaRecord {
+  id: string;
+  ttbId: string;
+  name: string;
+  aka: string[];
+  state: string | null;
+  states: string[];
+  multiState: boolean;
+  counties: string[];
+  countiesByState: Record<string, string[]>;
+  established: string | null;
+  establishedYear: number | null;
+  effectiveDate: string | null;
+  cfrSection: string;
+  within: string[];
+  contains: string[];
+  partialOverlapWithin: string[];
+  partialOverlapContains: string[];
+  areaSqMi: number | null;
+  petitioner: string | null;
+  notes: string | null;
+  curated: boolean;
+  parentAva: string | null;
+  macroRegion: string | null;
+  climate: string | null;
+  elevationNote: string | null;
+  soils: string | null;
+  summary: string | null;
+  signatureStyles: string | null;
+}
+
+export interface AvaVarietalLink {
+  avaId: string;
+  varietalId: string;
+  varietalName: string;
+  prominence: AvaProminence;
+  notes: string;
+  inspectVarietalId: string | null;
+}
+
+export interface WineryRecord {
+  id: string;
+  name: string;
+  legalName: string | null;
+  city: string | null;
+  state: string;
+  zip: string | null;
+  county: string | null;
+  avaId: string | null;
+  permitNumber: string | null;
+  isFeatured: boolean;
+  summary: string | null;
+}
+
+export interface WineryWineRecord {
+  id: string;
+  wineryId: string;
+  name: string;
+  varietalId: string;
+  varietalName: string;
+  varietalLabel: string;
+  color: string;
+  qualityTier: QualityTier;
+  avaId: string | null;
+  notes: string;
+  inspectVarietalId: string | null;
+}
+
+export type BarItemCategory =
+  | "spirit"
+  | "liqueur"
+  | "vermouth"
+  | "amaro"
+  | "bitters"
+  | "syrup"
+  | "mixer"
+  | "juice"
+  | "wine"
+  | "other"
+  | "citrus"
+  | "garnish";
+
+export type BarOpenFill = "Full" | "3/4" | "1/2" | "1/4" | "Low";
+
+export type BarIngredientCategory = IngredientChemistry["category"];
+
+export interface BarIngredientRecord extends IngredientChemistry {}
+
+export interface CocktailRecipeRecord {
+  id: string;
+  name: string;
+  family: string;
+  baseSpirit: string;
+  technique: string;
+  style: string;
+  glassware: string;
+  garnish: string | null;
+  ice: string | null;
+  methodNotes: string | null;
+  isClassic: boolean;
+}
+
+export interface CocktailIngredientLink {
+  cocktailId: string;
+  sortOrder: number;
+  ingredientId: string;
+  amountOz: number;
+  role: string;
+}
+
+export interface BarItem {
+  id: string;
+  name: string;
+  category: BarItemCategory;
+  brand?: string;
+  ingredientId?: string;
+  abv?: number;
+  proof?: number;
+  quantity: number;
+  sealedCount?: number;
+  openFill?: BarOpenFill;
+  bottleSizeMl?: number;
+  notes?: string;
+  addedAt: string;
+}
+
+export interface BarFile {
+  version: 1;
+  items: BarItem[];
 }
 
 export interface CellarBottle {

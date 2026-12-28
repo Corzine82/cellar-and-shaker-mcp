@@ -5,16 +5,19 @@ import { createServer, SERVER_NAME, SERVER_VERSION } from "./server.js";
 function printHelp(): void {
   const text = `${SERVER_NAME} ${SERVER_VERSION}
 
-Stdio MCP server for wine pairing, varietal lookup, cocktail chemistry,
-bar substitutions, and a local cellar.
+Stdio MCP server for wine pairing, AVA lookup, winery search, cocktail
+chemistry, bar substitutions, and local cellar and bar inventory.
 
 Usage:
   cellar-and-shaker-mcp
   node dist/index.js
+  node plugin/server.js
 
 Environment:
   CELLAR_PATH   Optional path to the cellar JSON file.
                 Default: ~/.cellar-and-shaker-mcp/cellar.json
+  BAR_PATH      Optional path to the bar JSON file.
+                Default: ~/.cellar-and-shaker-mcp/bar.json
 
 This process speaks MCP over stdin/stdout. Log output goes to stderr.
 `;

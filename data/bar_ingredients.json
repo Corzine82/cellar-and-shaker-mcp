@@ -1,0 +1,1126 @@
+[
+  {
+    "id": "gin",
+    "name": "gin",
+    "aliases": [
+      "london dry gin",
+      "dry gin",
+      "indigo gin",
+      "empress 1908"
+    ],
+    "category": "spirit",
+    "abv": 40.0,
+    "sugarPercent": 0.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "vodka",
+    "name": "vodka",
+    "aliases": [
+      "vanilla vodka",
+      "pear vodka"
+    ],
+    "category": "spirit",
+    "abv": 40.0,
+    "sugarPercent": 0.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "white-rum",
+    "name": "white rum",
+    "aliases": [
+      "light rum",
+      "silver rum",
+      "rum"
+    ],
+    "category": "spirit",
+    "abv": 40.0,
+    "sugarPercent": 0.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "aged-rum",
+    "name": "aged rum",
+    "aliases": [
+      "gold rum",
+      "dark rum",
+      "jamaican rum"
+    ],
+    "category": "spirit",
+    "abv": 40.0,
+    "sugarPercent": 0.5,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "overproof-rum",
+    "name": "overproof rum",
+    "aliases": [
+      "151 rum",
+      "navy rum"
+    ],
+    "category": "spirit",
+    "abv": 57.0,
+    "sugarPercent": 0.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "tequila-blanco",
+    "name": "tequila blanco",
+    "aliases": [
+      "blanco tequila",
+      "silver tequila",
+      "tequila"
+    ],
+    "category": "spirit",
+    "abv": 40.0,
+    "sugarPercent": 0.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "tequila-reposado",
+    "name": "tequila reposado",
+    "aliases": [
+      "reposado"
+    ],
+    "category": "spirit",
+    "abv": 40.0,
+    "sugarPercent": 0.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "mezcal",
+    "name": "mezcal",
+    "aliases": [
+      "espadin mezcal"
+    ],
+    "category": "spirit",
+    "abv": 42.0,
+    "sugarPercent": 0.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "bourbon",
+    "name": "bourbon",
+    "aliases": [
+      "bourbon whiskey",
+      "whiskey",
+      "whisky"
+    ],
+    "category": "spirit",
+    "abv": 45.0,
+    "sugarPercent": 0.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "rye",
+    "name": "rye",
+    "aliases": [
+      "rye whiskey",
+      "rye whisky"
+    ],
+    "category": "spirit",
+    "abv": 45.0,
+    "sugarPercent": 0.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "scotch",
+    "name": "scotch",
+    "aliases": [
+      "scotch whisky",
+      "blended scotch",
+      "islay whisky"
+    ],
+    "category": "spirit",
+    "abv": 43.0,
+    "sugarPercent": 0.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "irish-whiskey",
+    "name": "irish whiskey",
+    "aliases": [
+      "irish whisky"
+    ],
+    "category": "spirit",
+    "abv": 40.0,
+    "sugarPercent": 0.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "cognac",
+    "name": "cognac",
+    "aliases": [
+      "vs cognac",
+      "brandy"
+    ],
+    "category": "spirit",
+    "abv": 40.0,
+    "sugarPercent": 0.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "pisco",
+    "name": "pisco",
+    "aliases": [],
+    "category": "spirit",
+    "abv": 40.0,
+    "sugarPercent": 0.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "cachaca",
+    "name": "cachaça",
+    "aliases": [
+      "cachaca"
+    ],
+    "category": "spirit",
+    "abv": 40.0,
+    "sugarPercent": 0.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "absinthe",
+    "name": "absinthe",
+    "aliases": [],
+    "category": "spirit",
+    "abv": 60.0,
+    "sugarPercent": 1.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "cointreau",
+    "name": "Cointreau",
+    "aliases": [
+      "triple sec",
+      "orange liqueur"
+    ],
+    "category": "liqueur",
+    "abv": 40.0,
+    "sugarPercent": 25.0,
+    "acidPercent": 0.2
+  },
+  {
+    "id": "dry-curacao",
+    "name": "dry curaçao",
+    "aliases": [
+      "dry curacao",
+      "pierre ferrand dry curacao"
+    ],
+    "category": "liqueur",
+    "abv": 40.0,
+    "sugarPercent": 20.0,
+    "acidPercent": 0.2
+  },
+  {
+    "id": "grand-marnier",
+    "name": "Grand Marnier",
+    "aliases": [],
+    "category": "liqueur",
+    "abv": 40.0,
+    "sugarPercent": 24.0,
+    "acidPercent": 0.2
+  },
+  {
+    "id": "blue-curacao",
+    "name": "blue curaçao",
+    "aliases": [
+      "blue curacao"
+    ],
+    "category": "liqueur",
+    "abv": 21.0,
+    "sugarPercent": 30.0,
+    "acidPercent": 0.1
+  },
+  {
+    "id": "maraschino",
+    "name": "maraschino liqueur",
+    "aliases": [
+      "luxardo maraschino",
+      "maraschino"
+    ],
+    "category": "liqueur",
+    "abv": 32.0,
+    "sugarPercent": 35.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "campari",
+    "name": "Campari",
+    "aliases": [],
+    "category": "liqueur",
+    "abv": 24.0,
+    "sugarPercent": 25.0,
+    "acidPercent": 0.3
+  },
+  {
+    "id": "aperol",
+    "name": "Aperol",
+    "aliases": [],
+    "category": "liqueur",
+    "abv": 11.0,
+    "sugarPercent": 28.0,
+    "acidPercent": 0.4
+  },
+  {
+    "id": "chartreuse-green",
+    "name": "green Chartreuse",
+    "aliases": [
+      "chartreuse green",
+      "green chartreuse",
+      "chartreuse"
+    ],
+    "category": "liqueur",
+    "abv": 55.0,
+    "sugarPercent": 18.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "chartreuse-yellow",
+    "name": "yellow Chartreuse",
+    "aliases": [
+      "chartreuse yellow",
+      "yellow chartreuse"
+    ],
+    "category": "liqueur",
+    "abv": 40.0,
+    "sugarPercent": 25.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "benedictine",
+    "name": "Bénédictine",
+    "aliases": [
+      "benedictine",
+      "dom"
+    ],
+    "category": "liqueur",
+    "abv": 40.0,
+    "sugarPercent": 32.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "st-germain",
+    "name": "elderflower liqueur",
+    "aliases": [
+      "st-germain",
+      "st germain",
+      "elderflower"
+    ],
+    "category": "liqueur",
+    "abv": 20.0,
+    "sugarPercent": 30.0,
+    "acidPercent": 0.2
+  },
+  {
+    "id": "creme-de-violette",
+    "name": "crème de violette",
+    "aliases": [
+      "creme de violette",
+      "violette"
+    ],
+    "category": "liqueur",
+    "abv": 20.0,
+    "sugarPercent": 35.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "creme-de-cassis",
+    "name": "crème de cassis",
+    "aliases": [
+      "creme de cassis",
+      "cassis"
+    ],
+    "category": "liqueur",
+    "abv": 18.0,
+    "sugarPercent": 40.0,
+    "acidPercent": 0.5
+  },
+  {
+    "id": "amaretto",
+    "name": "amaretto",
+    "aliases": [
+      "disaronno"
+    ],
+    "category": "liqueur",
+    "abv": 28.0,
+    "sugarPercent": 38.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "kahlua",
+    "name": "coffee liqueur",
+    "aliases": [
+      "kahlua",
+      "kahlúa",
+      "mr black"
+    ],
+    "category": "liqueur",
+    "abv": 20.0,
+    "sugarPercent": 40.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "falernum",
+    "name": "falernum",
+    "aliases": [
+      "velvet falernum"
+    ],
+    "category": "liqueur",
+    "abv": 11.0,
+    "sugarPercent": 40.0,
+    "acidPercent": 0.3
+  },
+  {
+    "id": "allspice-dram",
+    "name": "allspice dram",
+    "aliases": [
+      "pimento dram"
+    ],
+    "category": "liqueur",
+    "abv": 22.0,
+    "sugarPercent": 35.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "chambord",
+    "name": "Chambord",
+    "aliases": [
+      "raspberry liqueur"
+    ],
+    "category": "liqueur",
+    "abv": 16.5,
+    "sugarPercent": 40.0,
+    "acidPercent": 0.4
+  },
+  {
+    "id": "midori",
+    "name": "Midori",
+    "aliases": [
+      "melon liqueur"
+    ],
+    "category": "liqueur",
+    "abv": 20.0,
+    "sugarPercent": 35.0,
+    "acidPercent": 0.2
+  },
+  {
+    "id": "drambuie",
+    "name": "Drambuie",
+    "aliases": [],
+    "category": "liqueur",
+    "abv": 40.0,
+    "sugarPercent": 30.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "sweet-vermouth",
+    "name": "sweet vermouth",
+    "aliases": [
+      "rosso vermouth",
+      "italian vermouth",
+      "vermouth rosso"
+    ],
+    "category": "vermouth",
+    "abv": 16.0,
+    "sugarPercent": 15.0,
+    "acidPercent": 0.4
+  },
+  {
+    "id": "carpano-antica",
+    "name": "Carpano Antica",
+    "aliases": [
+      "antica formula",
+      "carpano antica formula"
+    ],
+    "category": "vermouth",
+    "abv": 16.5,
+    "sugarPercent": 16.0,
+    "acidPercent": 0.4
+  },
+  {
+    "id": "dry-vermouth",
+    "name": "dry vermouth",
+    "aliases": [
+      "french vermouth",
+      "vermouth dry"
+    ],
+    "category": "vermouth",
+    "abv": 17.5,
+    "sugarPercent": 4.0,
+    "acidPercent": 0.5
+  },
+  {
+    "id": "blanc-vermouth",
+    "name": "blanc vermouth",
+    "aliases": [
+      "bianco vermouth",
+      "vermouth blanc"
+    ],
+    "category": "vermouth",
+    "abv": 16.0,
+    "sugarPercent": 12.0,
+    "acidPercent": 0.4
+  },
+  {
+    "id": "lillet-blanc",
+    "name": "Lillet Blanc",
+    "aliases": [
+      "lillet"
+    ],
+    "category": "vermouth",
+    "abv": 17.0,
+    "sugarPercent": 10.0,
+    "acidPercent": 0.4
+  },
+  {
+    "id": "cocchi-americano",
+    "name": "Cocchi Americano",
+    "aliases": [
+      "cocchi"
+    ],
+    "category": "vermouth",
+    "abv": 16.5,
+    "sugarPercent": 12.0,
+    "acidPercent": 0.4
+  },
+  {
+    "id": "punt-e-mes",
+    "name": "Punt e Mes",
+    "aliases": [],
+    "category": "vermouth",
+    "abv": 16.0,
+    "sugarPercent": 14.0,
+    "acidPercent": 0.3
+  },
+  {
+    "id": "amaro-nonino",
+    "name": "Amaro Nonino",
+    "aliases": [
+      "nonino"
+    ],
+    "category": "amaro",
+    "abv": 35.0,
+    "sugarPercent": 22.0,
+    "acidPercent": 0.1
+  },
+  {
+    "id": "averna",
+    "name": "Averna",
+    "aliases": [
+      "amaro averna"
+    ],
+    "category": "amaro",
+    "abv": 29.0,
+    "sugarPercent": 27.0,
+    "acidPercent": 0.1
+  },
+  {
+    "id": "fernet-branca",
+    "name": "Fernet-Branca",
+    "aliases": [
+      "fernet"
+    ],
+    "category": "amaro",
+    "abv": 39.0,
+    "sugarPercent": 2.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "cynar",
+    "name": "Cynar",
+    "aliases": [],
+    "category": "amaro",
+    "abv": 16.5,
+    "sugarPercent": 16.0,
+    "acidPercent": 0.2
+  },
+  {
+    "id": "montenegro",
+    "name": "Amaro Montenegro",
+    "aliases": [
+      "montenegro"
+    ],
+    "category": "amaro",
+    "abv": 23.0,
+    "sugarPercent": 25.0,
+    "acidPercent": 0.1
+  },
+  {
+    "id": "suze",
+    "name": "Suze",
+    "aliases": [],
+    "category": "amaro",
+    "abv": 15.0,
+    "sugarPercent": 10.0,
+    "acidPercent": 0.2
+  },
+  {
+    "id": "lemon-juice",
+    "name": "lemon juice",
+    "aliases": [
+      "fresh lemon juice",
+      "lemon"
+    ],
+    "category": "juice",
+    "abv": 0.0,
+    "sugarPercent": 2.5,
+    "acidPercent": 6.0
+  },
+  {
+    "id": "lime-juice",
+    "name": "lime juice",
+    "aliases": [
+      "fresh lime juice",
+      "lime"
+    ],
+    "category": "juice",
+    "abv": 0.0,
+    "sugarPercent": 1.7,
+    "acidPercent": 6.0
+  },
+  {
+    "id": "orange-juice",
+    "name": "orange juice",
+    "aliases": [
+      "fresh orange juice"
+    ],
+    "category": "juice",
+    "abv": 0.0,
+    "sugarPercent": 9.0,
+    "acidPercent": 1.0
+  },
+  {
+    "id": "grapefruit-juice",
+    "name": "grapefruit juice",
+    "aliases": [],
+    "category": "juice",
+    "abv": 0.0,
+    "sugarPercent": 7.0,
+    "acidPercent": 1.4
+  },
+  {
+    "id": "pineapple-juice",
+    "name": "pineapple juice",
+    "aliases": [],
+    "category": "juice",
+    "abv": 0.0,
+    "sugarPercent": 10.0,
+    "acidPercent": 0.8
+  },
+  {
+    "id": "passion-fruit",
+    "name": "passion fruit puree",
+    "aliases": [
+      "passionfruit",
+      "passion fruit"
+    ],
+    "category": "juice",
+    "abv": 0.0,
+    "sugarPercent": 12.0,
+    "acidPercent": 2.5
+  },
+  {
+    "id": "simple-syrup",
+    "name": "simple syrup (1:1)",
+    "aliases": [
+      "simple syrup",
+      "1:1 simple",
+      "simple"
+    ],
+    "category": "syrup",
+    "abv": 0.0,
+    "sugarPercent": 50.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "rich-simple",
+    "name": "rich simple syrup (2:1)",
+    "aliases": [
+      "rich simple",
+      "2:1 simple",
+      "rich syrup"
+    ],
+    "category": "syrup",
+    "abv": 0.0,
+    "sugarPercent": 67.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "demerara-syrup",
+    "name": "demerara syrup",
+    "aliases": [
+      "demerara",
+      "demerara syrup 2:1"
+    ],
+    "category": "syrup",
+    "abv": 0.0,
+    "sugarPercent": 67.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "honey-syrup",
+    "name": "honey syrup",
+    "aliases": [
+      "honey mix",
+      "honey"
+    ],
+    "category": "syrup",
+    "abv": 0.0,
+    "sugarPercent": 50.0,
+    "acidPercent": 0.1
+  },
+  {
+    "id": "grenadine",
+    "name": "grenadine",
+    "aliases": [],
+    "category": "syrup",
+    "abv": 0.0,
+    "sugarPercent": 50.0,
+    "acidPercent": 0.3
+  },
+  {
+    "id": "agave-syrup",
+    "name": "agave syrup",
+    "aliases": [
+      "agave nectar",
+      "agave"
+    ],
+    "category": "syrup",
+    "abv": 0.0,
+    "sugarPercent": 70.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "maple-syrup",
+    "name": "maple syrup",
+    "aliases": [
+      "maple"
+    ],
+    "category": "syrup",
+    "abv": 0.0,
+    "sugarPercent": 67.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "orgeat",
+    "name": "orgeat",
+    "aliases": [
+      "almond syrup"
+    ],
+    "category": "syrup",
+    "abv": 0.0,
+    "sugarPercent": 55.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "angostura",
+    "name": "Angostura bitters",
+    "aliases": [
+      "angostura",
+      "aromatic bitters"
+    ],
+    "category": "bitters",
+    "abv": 44.7,
+    "sugarPercent": 20.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "peychauds",
+    "name": "Peychaud's bitters",
+    "aliases": [
+      "peychauds",
+      "peychaud's",
+      "peychaud bitters"
+    ],
+    "category": "bitters",
+    "abv": 35.0,
+    "sugarPercent": 18.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "orange-bitters",
+    "name": "orange bitters",
+    "aliases": [
+      "regans orange bitters"
+    ],
+    "category": "bitters",
+    "abv": 28.0,
+    "sugarPercent": 8.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "egg-white",
+    "name": "egg white",
+    "aliases": [
+      "egg whites"
+    ],
+    "category": "other",
+    "abv": 0.0,
+    "sugarPercent": 0.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "aquafaba",
+    "name": "aquafaba",
+    "aliases": [],
+    "category": "other",
+    "abv": 0.0,
+    "sugarPercent": 1.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "coconut-cream",
+    "name": "coconut cream",
+    "aliases": [
+      "cream of coconut",
+      "coco lopez"
+    ],
+    "category": "other",
+    "abv": 0.0,
+    "sugarPercent": 20.0,
+    "acidPercent": 0.1
+  },
+  {
+    "id": "heavy-cream",
+    "name": "heavy cream",
+    "aliases": [
+      "cream"
+    ],
+    "category": "other",
+    "abv": 0.0,
+    "sugarPercent": 3.0,
+    "acidPercent": 0.1
+  },
+  {
+    "id": "soda-water",
+    "name": "soda water",
+    "aliases": [
+      "club soda",
+      "sparkling water",
+      "seltzer"
+    ],
+    "category": "mixer",
+    "abv": 0.0,
+    "sugarPercent": 0.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "tonic-water",
+    "name": "tonic water",
+    "aliases": [
+      "tonic"
+    ],
+    "category": "mixer",
+    "abv": 0.0,
+    "sugarPercent": 9.0,
+    "acidPercent": 0.2
+  },
+  {
+    "id": "ginger-beer",
+    "name": "ginger beer",
+    "aliases": [],
+    "category": "mixer",
+    "abv": 0.0,
+    "sugarPercent": 10.0,
+    "acidPercent": 0.2
+  },
+  {
+    "id": "ginger-ale",
+    "name": "ginger ale",
+    "aliases": [],
+    "category": "mixer",
+    "abv": 0.0,
+    "sugarPercent": 9.0,
+    "acidPercent": 0.1
+  },
+  {
+    "id": "cola",
+    "name": "cola",
+    "aliases": [
+      "coca-cola"
+    ],
+    "category": "mixer",
+    "abv": 0.0,
+    "sugarPercent": 11.0,
+    "acidPercent": 0.2
+  },
+  {
+    "id": "champagne-mixer",
+    "name": "Champagne",
+    "aliases": [
+      "brut champagne",
+      "sparkling wine",
+      "brut",
+      "brut sparkling wine",
+      "sparkling wine brut"
+    ],
+    "category": "wine",
+    "abv": 12.0,
+    "sugarPercent": 1.2,
+    "acidPercent": 0.7
+  },
+  {
+    "id": "prosecco-mixer",
+    "name": "Prosecco",
+    "aliases": [],
+    "category": "wine",
+    "abv": 11.0,
+    "sugarPercent": 2.0,
+    "acidPercent": 0.6
+  },
+  {
+    "id": "espresso",
+    "name": "espresso",
+    "aliases": [
+      "coffee",
+      "drip coffee",
+      "cold brew",
+      "cold brew espresso"
+    ],
+    "category": "other",
+    "abv": 0.0,
+    "sugarPercent": 0.0,
+    "acidPercent": 0.3
+  },
+  {
+    "id": "dark-rum",
+    "name": "dark rum",
+    "aliases": [
+      "blackstrap rum",
+      "goslings",
+      "myers rum",
+      "jamaican dark rum"
+    ],
+    "category": "spirit",
+    "abv": 40.0,
+    "sugarPercent": 1.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "cranberry-juice",
+    "name": "cranberry juice",
+    "aliases": [
+      "cranberry cocktail",
+      "unsweetened cranberry"
+    ],
+    "category": "juice",
+    "abv": 0.0,
+    "sugarPercent": 11.0,
+    "acidPercent": 1.5
+  },
+  {
+    "id": "grapefruit-soda",
+    "name": "grapefruit soda",
+    "aliases": [
+      "squirt",
+      "jarritos grapefruit",
+      "fever-tree grapefruit"
+    ],
+    "category": "mixer",
+    "abv": 0.0,
+    "sugarPercent": 9.5,
+    "acidPercent": 0.4
+  },
+  {
+    "id": "creme-de-cacao",
+    "name": "crème de cacao",
+    "aliases": [
+      "creme de cacao",
+      "dark creme de cacao",
+      "white creme de cacao"
+    ],
+    "category": "liqueur",
+    "abv": 24.0,
+    "sugarPercent": 32.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "na-aperitif",
+    "name": "zero-proof bitter aperitif",
+    "aliases": [
+      "ghia",
+      "pathfinder",
+      "st agrestis",
+      "non-alcoholic aperitif",
+      "na campari"
+    ],
+    "category": "amaro",
+    "abv": 0.0,
+    "sugarPercent": 18.0,
+    "acidPercent": 0.35
+  },
+  {
+    "id": "na-botanical-spirit",
+    "name": "zero-proof botanical spirit",
+    "aliases": [
+      "seedlip",
+      "ritual gin",
+      "non-alcoholic gin",
+      "zero-proof gin"
+    ],
+    "category": "spirit",
+    "abv": 0.0,
+    "sugarPercent": 0.0,
+    "acidPercent": 0.05
+  },
+  {
+    "id": "blueberry-syrup",
+    "name": "blueberry syrup",
+    "aliases": [
+      "blueberry liqueur"
+    ],
+    "category": "syrup",
+    "abv": 0.0,
+    "sugarPercent": 55.0,
+    "acidPercent": 0.3
+  },
+  {
+    "id": "ginger-syrup",
+    "name": "ginger syrup",
+    "aliases": [
+      "ginger cordial"
+    ],
+    "category": "syrup",
+    "abv": 0.0,
+    "sugarPercent": 55.0,
+    "acidPercent": 0.1
+  },
+  {
+    "id": "brown-sugar",
+    "name": "brown sugar",
+    "aliases": [
+      "demerara sugar",
+      "raw sugar"
+    ],
+    "category": "syrup",
+    "abv": 0.0,
+    "sugarPercent": 95.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "old-fashioned-syrup",
+    "name": "Old-Fashioned syrup",
+    "aliases": [
+      "old fashioned syrup",
+      "rich demerara syrup"
+    ],
+    "category": "syrup",
+    "abv": 0.0,
+    "sugarPercent": 60.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "pomegranate-liqueur",
+    "name": "pomegranate liqueur",
+    "aliases": [
+      "pama",
+      "pama pomegranate liqueur"
+    ],
+    "category": "liqueur",
+    "abv": 17.0,
+    "sugarPercent": 25.0,
+    "acidPercent": 0.8
+  },
+  {
+    "id": "pomegranate-juice",
+    "name": "pomegranate juice",
+    "aliases": [
+      "pom juice"
+    ],
+    "category": "juice",
+    "abv": 0.0,
+    "sugarPercent": 13.0,
+    "acidPercent": 0.9
+  },
+  {
+    "id": "coffee-concentrate",
+    "name": "coffee concentrate",
+    "aliases": [
+      "cold brew concentrate"
+    ],
+    "category": "other",
+    "abv": 0.0,
+    "sugarPercent": 0.0,
+    "acidPercent": 0.3
+  },
+  {
+    "id": "apple-cider",
+    "name": "apple cider",
+    "aliases": [
+      "fresh apple cider"
+    ],
+    "category": "juice",
+    "abv": 0.0,
+    "sugarPercent": 11.0,
+    "acidPercent": 0.5
+  },
+  {
+    "id": "olive-brine",
+    "name": "olive brine",
+    "aliases": [
+      "olive juice"
+    ],
+    "category": "other",
+    "abv": 0.0,
+    "sugarPercent": 0.0,
+    "acidPercent": 0.3
+  },
+  {
+    "id": "lime-wedges",
+    "name": "lime & lemon wedges",
+    "aliases": [
+      "lime wedges",
+      "lemon wedges"
+    ],
+    "category": "juice",
+    "abv": 0.0,
+    "sugarPercent": 2.0,
+    "acidPercent": 4.5
+  },
+  {
+    "id": "hot-cocoa-mix",
+    "name": "hot cocoa mix",
+    "aliases": [
+      "cocoa mix",
+      "hot chocolate mix"
+    ],
+    "category": "other",
+    "abv": 0.0,
+    "sugarPercent": 70.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "hot-water",
+    "name": "hot water",
+    "aliases": [],
+    "category": "mixer",
+    "abv": 0.0,
+    "sugarPercent": 0.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "steamed-milk",
+    "name": "steamed whole milk",
+    "aliases": [
+      "whole milk",
+      "steamed milk",
+      "milk"
+    ],
+    "category": "other",
+    "abv": 0.0,
+    "sugarPercent": 5.0,
+    "acidPercent": 0.0
+  },
+  {
+    "id": "whipped-cream",
+    "name": "whipped cream",
+    "aliases": [
+      "chantilly"
+    ],
+    "category": "other",
+    "abv": 0.0,
+    "sugarPercent": 10.0,
+    "acidPercent": 0.0
+  }
+]

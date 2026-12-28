@@ -1,0 +1,1584 @@
+[
+  {
+    "cocktailId": "paper-plane",
+    "sortOrder": 1,
+    "ingredientId": "bourbon",
+    "amountOz": 0.75,
+    "role": "base"
+  },
+  {
+    "cocktailId": "paper-plane",
+    "sortOrder": 2,
+    "ingredientId": "aperol",
+    "amountOz": 0.75,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "paper-plane",
+    "sortOrder": 3,
+    "ingredientId": "amaro-nonino",
+    "amountOz": 0.75,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "paper-plane",
+    "sortOrder": 4,
+    "ingredientId": "lemon-juice",
+    "amountOz": 0.75,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "old-fashioned",
+    "sortOrder": 1,
+    "ingredientId": "bourbon",
+    "amountOz": 2.0,
+    "role": "base"
+  },
+  {
+    "cocktailId": "old-fashioned",
+    "sortOrder": 2,
+    "ingredientId": "rich-simple",
+    "amountOz": 0.25,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "old-fashioned",
+    "sortOrder": 3,
+    "ingredientId": "angostura",
+    "amountOz": 0.06,
+    "role": "bitters"
+  },
+  {
+    "cocktailId": "boulevardier",
+    "sortOrder": 1,
+    "ingredientId": "bourbon",
+    "amountOz": 1.5,
+    "role": "base"
+  },
+  {
+    "cocktailId": "boulevardier",
+    "sortOrder": 2,
+    "ingredientId": "campari",
+    "amountOz": 1.0,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "boulevardier",
+    "sortOrder": 3,
+    "ingredientId": "sweet-vermouth",
+    "amountOz": 1.0,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "whiskey-sour",
+    "sortOrder": 1,
+    "ingredientId": "bourbon",
+    "amountOz": 2.0,
+    "role": "base"
+  },
+  {
+    "cocktailId": "whiskey-sour",
+    "sortOrder": 2,
+    "ingredientId": "lemon-juice",
+    "amountOz": 0.75,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "whiskey-sour",
+    "sortOrder": 3,
+    "ingredientId": "simple-syrup",
+    "amountOz": 0.75,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "gold-rush",
+    "sortOrder": 1,
+    "ingredientId": "bourbon",
+    "amountOz": 2.0,
+    "role": "base"
+  },
+  {
+    "cocktailId": "gold-rush",
+    "sortOrder": 2,
+    "ingredientId": "lemon-juice",
+    "amountOz": 0.75,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "gold-rush",
+    "sortOrder": 3,
+    "ingredientId": "honey-syrup",
+    "amountOz": 0.75,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "mint-julep",
+    "sortOrder": 1,
+    "ingredientId": "bourbon",
+    "amountOz": 2.25,
+    "role": "base"
+  },
+  {
+    "cocktailId": "mint-julep",
+    "sortOrder": 2,
+    "ingredientId": "simple-syrup",
+    "amountOz": 0.375,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "manhattan",
+    "sortOrder": 1,
+    "ingredientId": "rye",
+    "amountOz": 2.0,
+    "role": "base"
+  },
+  {
+    "cocktailId": "manhattan",
+    "sortOrder": 2,
+    "ingredientId": "sweet-vermouth",
+    "amountOz": 1.0,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "manhattan",
+    "sortOrder": 3,
+    "ingredientId": "angostura",
+    "amountOz": 0.06,
+    "role": "bitters"
+  },
+  {
+    "cocktailId": "sazerac",
+    "sortOrder": 1,
+    "ingredientId": "rye",
+    "amountOz": 2.0,
+    "role": "base"
+  },
+  {
+    "cocktailId": "sazerac",
+    "sortOrder": 2,
+    "ingredientId": "rich-simple",
+    "amountOz": 0.25,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "sazerac",
+    "sortOrder": 3,
+    "ingredientId": "peychauds",
+    "amountOz": 0.09,
+    "role": "bitters"
+  },
+  {
+    "cocktailId": "sazerac",
+    "sortOrder": 4,
+    "ingredientId": "absinthe",
+    "amountOz": 0.125,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "vieux-carre",
+    "sortOrder": 1,
+    "ingredientId": "rye",
+    "amountOz": 0.75,
+    "role": "base"
+  },
+  {
+    "cocktailId": "vieux-carre",
+    "sortOrder": 2,
+    "ingredientId": "cognac",
+    "amountOz": 0.75,
+    "role": "base"
+  },
+  {
+    "cocktailId": "vieux-carre",
+    "sortOrder": 3,
+    "ingredientId": "sweet-vermouth",
+    "amountOz": 0.75,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "vieux-carre",
+    "sortOrder": 4,
+    "ingredientId": "benedictine",
+    "amountOz": 0.25,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "vieux-carre",
+    "sortOrder": 5,
+    "ingredientId": "peychauds",
+    "amountOz": 0.06,
+    "role": "bitters"
+  },
+  {
+    "cocktailId": "vieux-carre",
+    "sortOrder": 6,
+    "ingredientId": "angostura",
+    "amountOz": 0.06,
+    "role": "bitters"
+  },
+  {
+    "cocktailId": "scofflaw",
+    "sortOrder": 1,
+    "ingredientId": "rye",
+    "amountOz": 1.5,
+    "role": "base"
+  },
+  {
+    "cocktailId": "scofflaw",
+    "sortOrder": 2,
+    "ingredientId": "dry-vermouth",
+    "amountOz": 1.0,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "scofflaw",
+    "sortOrder": 3,
+    "ingredientId": "lemon-juice",
+    "amountOz": 0.75,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "scofflaw",
+    "sortOrder": 4,
+    "ingredientId": "grenadine",
+    "amountOz": 0.5,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "negroni",
+    "sortOrder": 1,
+    "ingredientId": "gin",
+    "amountOz": 1.0,
+    "role": "base"
+  },
+  {
+    "cocktailId": "negroni",
+    "sortOrder": 2,
+    "ingredientId": "campari",
+    "amountOz": 1.0,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "negroni",
+    "sortOrder": 3,
+    "ingredientId": "sweet-vermouth",
+    "amountOz": 1.0,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "dry-martini",
+    "sortOrder": 1,
+    "ingredientId": "gin",
+    "amountOz": 2.25,
+    "role": "base"
+  },
+  {
+    "cocktailId": "dry-martini",
+    "sortOrder": 2,
+    "ingredientId": "dry-vermouth",
+    "amountOz": 0.75,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "dry-martini",
+    "sortOrder": 3,
+    "ingredientId": "orange-bitters",
+    "amountOz": 0.03,
+    "role": "bitters"
+  },
+  {
+    "cocktailId": "gimlet",
+    "sortOrder": 1,
+    "ingredientId": "gin",
+    "amountOz": 2.0,
+    "role": "base"
+  },
+  {
+    "cocktailId": "gimlet",
+    "sortOrder": 2,
+    "ingredientId": "lime-juice",
+    "amountOz": 0.75,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "gimlet",
+    "sortOrder": 3,
+    "ingredientId": "simple-syrup",
+    "amountOz": 0.75,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "last-word",
+    "sortOrder": 1,
+    "ingredientId": "gin",
+    "amountOz": 0.75,
+    "role": "base"
+  },
+  {
+    "cocktailId": "last-word",
+    "sortOrder": 2,
+    "ingredientId": "chartreuse-green",
+    "amountOz": 0.75,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "last-word",
+    "sortOrder": 3,
+    "ingredientId": "maraschino",
+    "amountOz": 0.75,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "last-word",
+    "sortOrder": 4,
+    "ingredientId": "lime-juice",
+    "amountOz": 0.75,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "bees-knees",
+    "sortOrder": 1,
+    "ingredientId": "gin",
+    "amountOz": 2.0,
+    "role": "base"
+  },
+  {
+    "cocktailId": "bees-knees",
+    "sortOrder": 2,
+    "ingredientId": "lemon-juice",
+    "amountOz": 0.75,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "bees-knees",
+    "sortOrder": 3,
+    "ingredientId": "honey-syrup",
+    "amountOz": 0.75,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "french-75",
+    "sortOrder": 1,
+    "ingredientId": "gin",
+    "amountOz": 1.5,
+    "role": "base"
+  },
+  {
+    "cocktailId": "french-75",
+    "sortOrder": 2,
+    "ingredientId": "lemon-juice",
+    "amountOz": 0.5,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "french-75",
+    "sortOrder": 3,
+    "ingredientId": "simple-syrup",
+    "amountOz": 0.5,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "french-75",
+    "sortOrder": 4,
+    "ingredientId": "champagne-mixer",
+    "amountOz": 2.5,
+    "role": "mixer"
+  },
+  {
+    "cocktailId": "corpse-reviver-2",
+    "sortOrder": 1,
+    "ingredientId": "gin",
+    "amountOz": 0.75,
+    "role": "base"
+  },
+  {
+    "cocktailId": "corpse-reviver-2",
+    "sortOrder": 2,
+    "ingredientId": "cointreau",
+    "amountOz": 0.75,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "corpse-reviver-2",
+    "sortOrder": 3,
+    "ingredientId": "lillet-blanc",
+    "amountOz": 0.75,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "corpse-reviver-2",
+    "sortOrder": 4,
+    "ingredientId": "lemon-juice",
+    "amountOz": 0.75,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "corpse-reviver-2",
+    "sortOrder": 5,
+    "ingredientId": "absinthe",
+    "amountOz": 0.06,
+    "role": "bitters"
+  },
+  {
+    "cocktailId": "aviation",
+    "sortOrder": 1,
+    "ingredientId": "gin",
+    "amountOz": 2.0,
+    "role": "base"
+  },
+  {
+    "cocktailId": "aviation",
+    "sortOrder": 2,
+    "ingredientId": "maraschino",
+    "amountOz": 0.5,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "aviation",
+    "sortOrder": 3,
+    "ingredientId": "lemon-juice",
+    "amountOz": 0.75,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "aviation",
+    "sortOrder": 4,
+    "ingredientId": "creme-de-violette",
+    "amountOz": 0.25,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "tom-collins",
+    "sortOrder": 1,
+    "ingredientId": "gin",
+    "amountOz": 2.0,
+    "role": "base"
+  },
+  {
+    "cocktailId": "tom-collins",
+    "sortOrder": 2,
+    "ingredientId": "lemon-juice",
+    "amountOz": 0.75,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "tom-collins",
+    "sortOrder": 3,
+    "ingredientId": "simple-syrup",
+    "amountOz": 0.75,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "tom-collins",
+    "sortOrder": 4,
+    "ingredientId": "soda-water",
+    "amountOz": 2.5,
+    "role": "mixer"
+  },
+  {
+    "cocktailId": "daiquiri",
+    "sortOrder": 1,
+    "ingredientId": "white-rum",
+    "amountOz": 2.0,
+    "role": "base"
+  },
+  {
+    "cocktailId": "daiquiri",
+    "sortOrder": 2,
+    "ingredientId": "lime-juice",
+    "amountOz": 0.75,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "daiquiri",
+    "sortOrder": 3,
+    "ingredientId": "simple-syrup",
+    "amountOz": 0.75,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "mai-tai",
+    "sortOrder": 1,
+    "ingredientId": "aged-rum",
+    "amountOz": 2.0,
+    "role": "base"
+  },
+  {
+    "cocktailId": "mai-tai",
+    "sortOrder": 2,
+    "ingredientId": "dry-curacao",
+    "amountOz": 0.5,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "mai-tai",
+    "sortOrder": 3,
+    "ingredientId": "orgeat",
+    "amountOz": 0.5,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "mai-tai",
+    "sortOrder": 4,
+    "ingredientId": "lime-juice",
+    "amountOz": 0.75,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "mai-tai",
+    "sortOrder": 5,
+    "ingredientId": "demerara-syrup",
+    "amountOz": 0.25,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "mojito",
+    "sortOrder": 1,
+    "ingredientId": "white-rum",
+    "amountOz": 2.0,
+    "role": "base"
+  },
+  {
+    "cocktailId": "mojito",
+    "sortOrder": 2,
+    "ingredientId": "lime-juice",
+    "amountOz": 0.75,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "mojito",
+    "sortOrder": 3,
+    "ingredientId": "simple-syrup",
+    "amountOz": 0.75,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "mojito",
+    "sortOrder": 4,
+    "ingredientId": "soda-water",
+    "amountOz": 2.0,
+    "role": "mixer"
+  },
+  {
+    "cocktailId": "dark-n-stormy",
+    "sortOrder": 1,
+    "ingredientId": "dark-rum",
+    "amountOz": 2.0,
+    "role": "base"
+  },
+  {
+    "cocktailId": "dark-n-stormy",
+    "sortOrder": 2,
+    "ingredientId": "ginger-beer",
+    "amountOz": 4.0,
+    "role": "mixer"
+  },
+  {
+    "cocktailId": "dark-n-stormy",
+    "sortOrder": 3,
+    "ingredientId": "lime-juice",
+    "amountOz": 0.5,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "jungle-bird",
+    "sortOrder": 1,
+    "ingredientId": "dark-rum",
+    "amountOz": 1.5,
+    "role": "base"
+  },
+  {
+    "cocktailId": "jungle-bird",
+    "sortOrder": 2,
+    "ingredientId": "campari",
+    "amountOz": 0.75,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "jungle-bird",
+    "sortOrder": 3,
+    "ingredientId": "pineapple-juice",
+    "amountOz": 1.5,
+    "role": "mixer"
+  },
+  {
+    "cocktailId": "jungle-bird",
+    "sortOrder": 4,
+    "ingredientId": "lime-juice",
+    "amountOz": 0.5,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "jungle-bird",
+    "sortOrder": 5,
+    "ingredientId": "demerara-syrup",
+    "amountOz": 0.5,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "margarita",
+    "sortOrder": 1,
+    "ingredientId": "tequila-blanco",
+    "amountOz": 2.0,
+    "role": "base"
+  },
+  {
+    "cocktailId": "margarita",
+    "sortOrder": 2,
+    "ingredientId": "cointreau",
+    "amountOz": 0.75,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "margarita",
+    "sortOrder": 3,
+    "ingredientId": "lime-juice",
+    "amountOz": 0.75,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "margarita",
+    "sortOrder": 4,
+    "ingredientId": "agave-syrup",
+    "amountOz": 0.25,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "tommys-margarita",
+    "sortOrder": 1,
+    "ingredientId": "tequila-blanco",
+    "amountOz": 2.0,
+    "role": "base"
+  },
+  {
+    "cocktailId": "tommys-margarita",
+    "sortOrder": 2,
+    "ingredientId": "lime-juice",
+    "amountOz": 1.0,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "tommys-margarita",
+    "sortOrder": 3,
+    "ingredientId": "agave-syrup",
+    "amountOz": 0.75,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "paloma",
+    "sortOrder": 1,
+    "ingredientId": "tequila-blanco",
+    "amountOz": 2.0,
+    "role": "base"
+  },
+  {
+    "cocktailId": "paloma",
+    "sortOrder": 2,
+    "ingredientId": "lime-juice",
+    "amountOz": 0.5,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "paloma",
+    "sortOrder": 3,
+    "ingredientId": "grapefruit-soda",
+    "amountOz": 4.0,
+    "role": "mixer"
+  },
+  {
+    "cocktailId": "naked-and-famous",
+    "sortOrder": 1,
+    "ingredientId": "mezcal",
+    "amountOz": 0.75,
+    "role": "base"
+  },
+  {
+    "cocktailId": "naked-and-famous",
+    "sortOrder": 2,
+    "ingredientId": "chartreuse-yellow",
+    "amountOz": 0.75,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "naked-and-famous",
+    "sortOrder": 3,
+    "ingredientId": "aperol",
+    "amountOz": 0.75,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "naked-and-famous",
+    "sortOrder": 4,
+    "ingredientId": "lime-juice",
+    "amountOz": 0.75,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "division-bell",
+    "sortOrder": 1,
+    "ingredientId": "mezcal",
+    "amountOz": 1.0,
+    "role": "base"
+  },
+  {
+    "cocktailId": "division-bell",
+    "sortOrder": 2,
+    "ingredientId": "aperol",
+    "amountOz": 0.75,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "division-bell",
+    "sortOrder": 3,
+    "ingredientId": "maraschino",
+    "amountOz": 0.5,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "division-bell",
+    "sortOrder": 4,
+    "ingredientId": "lime-juice",
+    "amountOz": 0.75,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "espresso-martini",
+    "sortOrder": 1,
+    "ingredientId": "vodka",
+    "amountOz": 1.5,
+    "role": "base"
+  },
+  {
+    "cocktailId": "espresso-martini",
+    "sortOrder": 2,
+    "ingredientId": "kahlua",
+    "amountOz": 0.75,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "espresso-martini",
+    "sortOrder": 3,
+    "ingredientId": "espresso",
+    "amountOz": 1.0,
+    "role": "mixer"
+  },
+  {
+    "cocktailId": "espresso-martini",
+    "sortOrder": 4,
+    "ingredientId": "simple-syrup",
+    "amountOz": 0.25,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "cosmopolitan",
+    "sortOrder": 1,
+    "ingredientId": "vodka",
+    "amountOz": 1.5,
+    "role": "base"
+  },
+  {
+    "cocktailId": "cosmopolitan",
+    "sortOrder": 2,
+    "ingredientId": "cointreau",
+    "amountOz": 0.75,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "cosmopolitan",
+    "sortOrder": 3,
+    "ingredientId": "lime-juice",
+    "amountOz": 0.5,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "cosmopolitan",
+    "sortOrder": 4,
+    "ingredientId": "cranberry-juice",
+    "amountOz": 1.0,
+    "role": "mixer"
+  },
+  {
+    "cocktailId": "moscow-mule",
+    "sortOrder": 1,
+    "ingredientId": "vodka",
+    "amountOz": 2.0,
+    "role": "base"
+  },
+  {
+    "cocktailId": "moscow-mule",
+    "sortOrder": 2,
+    "ingredientId": "lime-juice",
+    "amountOz": 0.5,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "moscow-mule",
+    "sortOrder": 3,
+    "ingredientId": "ginger-beer",
+    "amountOz": 4.0,
+    "role": "mixer"
+  },
+  {
+    "cocktailId": "sidecar",
+    "sortOrder": 1,
+    "ingredientId": "cognac",
+    "amountOz": 2.0,
+    "role": "base"
+  },
+  {
+    "cocktailId": "sidecar",
+    "sortOrder": 2,
+    "ingredientId": "cointreau",
+    "amountOz": 0.75,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "sidecar",
+    "sortOrder": 3,
+    "ingredientId": "lemon-juice",
+    "amountOz": 0.75,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "sidecar",
+    "sortOrder": 4,
+    "ingredientId": "simple-syrup",
+    "amountOz": 0.25,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "brandy-alexander",
+    "sortOrder": 1,
+    "ingredientId": "cognac",
+    "amountOz": 1.5,
+    "role": "base"
+  },
+  {
+    "cocktailId": "brandy-alexander",
+    "sortOrder": 2,
+    "ingredientId": "creme-de-cacao",
+    "amountOz": 1.0,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "brandy-alexander",
+    "sortOrder": 3,
+    "ingredientId": "heavy-cream",
+    "amountOz": 1.0,
+    "role": "mixer"
+  },
+  {
+    "cocktailId": "aperol-spritz",
+    "sortOrder": 1,
+    "ingredientId": "prosecco-mixer",
+    "amountOz": 3.0,
+    "role": "mixer"
+  },
+  {
+    "cocktailId": "aperol-spritz",
+    "sortOrder": 2,
+    "ingredientId": "aperol",
+    "amountOz": 2.0,
+    "role": "base"
+  },
+  {
+    "cocktailId": "aperol-spritz",
+    "sortOrder": 3,
+    "ingredientId": "soda-water",
+    "amountOz": 1.0,
+    "role": "mixer"
+  },
+  {
+    "cocktailId": "americano",
+    "sortOrder": 1,
+    "ingredientId": "campari",
+    "amountOz": 1.5,
+    "role": "base"
+  },
+  {
+    "cocktailId": "americano",
+    "sortOrder": 2,
+    "ingredientId": "sweet-vermouth",
+    "amountOz": 1.5,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "americano",
+    "sortOrder": 3,
+    "ingredientId": "soda-water",
+    "amountOz": 2.0,
+    "role": "mixer"
+  },
+  {
+    "cocktailId": "phony-negroni",
+    "sortOrder": 1,
+    "ingredientId": "na-botanical-spirit",
+    "amountOz": 1.5,
+    "role": "base"
+  },
+  {
+    "cocktailId": "phony-negroni",
+    "sortOrder": 2,
+    "ingredientId": "na-aperitif",
+    "amountOz": 1.5,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "phony-negroni",
+    "sortOrder": 3,
+    "ingredientId": "orange-juice",
+    "amountOz": 0.25,
+    "role": "mixer"
+  },
+  {
+    "cocktailId": "zero-proof-citrus-sour",
+    "sortOrder": 1,
+    "ingredientId": "na-botanical-spirit",
+    "amountOz": 2.0,
+    "role": "base"
+  },
+  {
+    "cocktailId": "zero-proof-citrus-sour",
+    "sortOrder": 2,
+    "ingredientId": "lemon-juice",
+    "amountOz": 0.75,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "zero-proof-citrus-sour",
+    "sortOrder": 3,
+    "ingredientId": "honey-syrup",
+    "amountOz": 0.75,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "starry-night-martini",
+    "sortOrder": 1,
+    "ingredientId": "gin",
+    "amountOz": 1.5,
+    "role": "base"
+  },
+  {
+    "cocktailId": "starry-night-martini",
+    "sortOrder": 2,
+    "ingredientId": "cointreau",
+    "amountOz": 0.5,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "starry-night-martini",
+    "sortOrder": 3,
+    "ingredientId": "blueberry-syrup",
+    "amountOz": 0.5,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "starry-night-martini",
+    "sortOrder": 4,
+    "ingredientId": "lemon-juice",
+    "amountOz": 0.5,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "mocha-martini",
+    "sortOrder": 1,
+    "ingredientId": "creme-de-cacao",
+    "amountOz": 0.75,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "mocha-martini",
+    "sortOrder": 2,
+    "ingredientId": "vodka",
+    "amountOz": 0.75,
+    "role": "base"
+  },
+  {
+    "cocktailId": "mocha-martini",
+    "sortOrder": 3,
+    "ingredientId": "kahlua",
+    "amountOz": 0.75,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "mocha-martini",
+    "sortOrder": 4,
+    "ingredientId": "coffee-concentrate",
+    "amountOz": 0.75,
+    "role": "mixer"
+  },
+  {
+    "cocktailId": "caipirinha",
+    "sortOrder": 1,
+    "ingredientId": "cachaca",
+    "amountOz": 1.5,
+    "role": "base"
+  },
+  {
+    "cocktailId": "caipirinha",
+    "sortOrder": 2,
+    "ingredientId": "lime-wedges",
+    "amountOz": 0.75,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "caipirinha",
+    "sortOrder": 3,
+    "ingredientId": "brown-sugar",
+    "amountOz": 0.25,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "brazilian-hot-chocolate",
+    "sortOrder": 1,
+    "ingredientId": "cachaca",
+    "amountOz": 1.5,
+    "role": "base"
+  },
+  {
+    "cocktailId": "brazilian-hot-chocolate",
+    "sortOrder": 2,
+    "ingredientId": "hot-water",
+    "amountOz": 1.5,
+    "role": "mixer"
+  },
+  {
+    "cocktailId": "brazilian-hot-chocolate",
+    "sortOrder": 3,
+    "ingredientId": "hot-cocoa-mix",
+    "amountOz": 0.5,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "brazilian-hot-chocolate",
+    "sortOrder": 4,
+    "ingredientId": "steamed-milk",
+    "amountOz": 4.0,
+    "role": "mixer"
+  },
+  {
+    "cocktailId": "brazilian-hot-chocolate",
+    "sortOrder": 5,
+    "ingredientId": "whipped-cream",
+    "amountOz": 0.5,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "irish-coffee",
+    "sortOrder": 1,
+    "ingredientId": "irish-whiskey",
+    "amountOz": 1.5,
+    "role": "base"
+  },
+  {
+    "cocktailId": "irish-coffee",
+    "sortOrder": 2,
+    "ingredientId": "simple-syrup",
+    "amountOz": 0.5,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "irish-coffee",
+    "sortOrder": 3,
+    "ingredientId": "espresso",
+    "amountOz": 4.0,
+    "role": "mixer"
+  },
+  {
+    "cocktailId": "saint-somewhere",
+    "sortOrder": 1,
+    "ingredientId": "aged-rum",
+    "amountOz": 1.5,
+    "role": "base"
+  },
+  {
+    "cocktailId": "saint-somewhere",
+    "sortOrder": 2,
+    "ingredientId": "cointreau",
+    "amountOz": 0.5,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "saint-somewhere",
+    "sortOrder": 3,
+    "ingredientId": "lime-juice",
+    "amountOz": 0.75,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "saint-somewhere",
+    "sortOrder": 4,
+    "ingredientId": "orgeat",
+    "amountOz": 1.0,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "saint-somewhere",
+    "sortOrder": 5,
+    "ingredientId": "dark-rum",
+    "amountOz": 0.5,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "pear-martini",
+    "sortOrder": 1,
+    "ingredientId": "vodka",
+    "amountOz": 1.5,
+    "role": "base"
+  },
+  {
+    "cocktailId": "pear-martini",
+    "sortOrder": 2,
+    "ingredientId": "st-germain",
+    "amountOz": 0.75,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "pear-martini",
+    "sortOrder": 3,
+    "ingredientId": "lime-juice",
+    "amountOz": 0.75,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "pear-martini",
+    "sortOrder": 4,
+    "ingredientId": "simple-syrup",
+    "amountOz": 0.25,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "pomegranate-margarita",
+    "sortOrder": 1,
+    "ingredientId": "tequila-reposado",
+    "amountOz": 1.5,
+    "role": "base"
+  },
+  {
+    "cocktailId": "pomegranate-margarita",
+    "sortOrder": 2,
+    "ingredientId": "lime-juice",
+    "amountOz": 0.75,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "pomegranate-margarita",
+    "sortOrder": 3,
+    "ingredientId": "pomegranate-liqueur",
+    "amountOz": 0.5,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "pomegranate-margarita",
+    "sortOrder": 4,
+    "ingredientId": "cointreau",
+    "amountOz": 0.5,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "pomegranate-margarita",
+    "sortOrder": 5,
+    "ingredientId": "pomegranate-juice",
+    "amountOz": 0.25,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "ginger-sage-smash",
+    "sortOrder": 1,
+    "ingredientId": "bourbon",
+    "amountOz": 2.0,
+    "role": "base"
+  },
+  {
+    "cocktailId": "ginger-sage-smash",
+    "sortOrder": 2,
+    "ingredientId": "ginger-syrup",
+    "amountOz": 0.25,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "ginger-sage-smash",
+    "sortOrder": 3,
+    "ingredientId": "brown-sugar",
+    "amountOz": 0.25,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "ginger-sage-smash",
+    "sortOrder": 4,
+    "ingredientId": "lime-wedges",
+    "amountOz": 0.5,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "indigo-75",
+    "sortOrder": 1,
+    "ingredientId": "gin",
+    "amountOz": 1.5,
+    "role": "base"
+  },
+  {
+    "cocktailId": "indigo-75",
+    "sortOrder": 2,
+    "ingredientId": "lemon-juice",
+    "amountOz": 0.5,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "indigo-75",
+    "sortOrder": 3,
+    "ingredientId": "simple-syrup",
+    "amountOz": 0.25,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "indigo-75",
+    "sortOrder": 4,
+    "ingredientId": "chambord",
+    "amountOz": 0.25,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "indigo-75",
+    "sortOrder": 5,
+    "ingredientId": "champagne-mixer",
+    "amountOz": 2.5,
+    "role": "mixer"
+  },
+  {
+    "cocktailId": "cranberry-gin-gimlet",
+    "sortOrder": 1,
+    "ingredientId": "gin",
+    "amountOz": 1.5,
+    "role": "base"
+  },
+  {
+    "cocktailId": "cranberry-gin-gimlet",
+    "sortOrder": 2,
+    "ingredientId": "lime-juice",
+    "amountOz": 0.75,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "cranberry-gin-gimlet",
+    "sortOrder": 3,
+    "ingredientId": "cranberry-juice",
+    "amountOz": 0.75,
+    "role": "mixer"
+  },
+  {
+    "cocktailId": "festive-elixir",
+    "sortOrder": 1,
+    "ingredientId": "gin",
+    "amountOz": 1.5,
+    "role": "base"
+  },
+  {
+    "cocktailId": "festive-elixir",
+    "sortOrder": 2,
+    "ingredientId": "lemon-juice",
+    "amountOz": 0.5,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "festive-elixir",
+    "sortOrder": 3,
+    "ingredientId": "st-germain",
+    "amountOz": 1.0,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "festive-elixir",
+    "sortOrder": 4,
+    "ingredientId": "apple-cider",
+    "amountOz": 3.0,
+    "role": "mixer"
+  },
+  {
+    "cocktailId": "lodge-manhattan",
+    "sortOrder": 1,
+    "ingredientId": "bourbon",
+    "amountOz": 1.5,
+    "role": "base"
+  },
+  {
+    "cocktailId": "lodge-manhattan",
+    "sortOrder": 2,
+    "ingredientId": "carpano-antica",
+    "amountOz": 0.75,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "lodge-manhattan",
+    "sortOrder": 3,
+    "ingredientId": "dry-vermouth",
+    "amountOz": 0.75,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "bridge-dirty-martini",
+    "sortOrder": 1,
+    "ingredientId": "gin",
+    "amountOz": 2.0,
+    "role": "base"
+  },
+  {
+    "cocktailId": "bridge-dirty-martini",
+    "sortOrder": 2,
+    "ingredientId": "dry-vermouth",
+    "amountOz": 0.5,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "bridge-dirty-martini",
+    "sortOrder": 3,
+    "ingredientId": "olive-brine",
+    "amountOz": 0.5,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "mejor-vida-margarita",
+    "sortOrder": 1,
+    "ingredientId": "mezcal",
+    "amountOz": 1.5,
+    "role": "base"
+  },
+  {
+    "cocktailId": "mejor-vida-margarita",
+    "sortOrder": 2,
+    "ingredientId": "cointreau",
+    "amountOz": 0.75,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "mejor-vida-margarita",
+    "sortOrder": 3,
+    "ingredientId": "lime-juice",
+    "amountOz": 1.0,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "mejor-vida-margarita",
+    "sortOrder": 4,
+    "ingredientId": "simple-syrup",
+    "amountOz": 0.5,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "sonoma-sour",
+    "sortOrder": 1,
+    "ingredientId": "bourbon",
+    "amountOz": 2.0,
+    "role": "base"
+  },
+  {
+    "cocktailId": "sonoma-sour",
+    "sortOrder": 2,
+    "ingredientId": "lemon-juice",
+    "amountOz": 0.75,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "sonoma-sour",
+    "sortOrder": 3,
+    "ingredientId": "simple-syrup",
+    "amountOz": 0.5,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "grove-negroni",
+    "sortOrder": 1,
+    "ingredientId": "gin",
+    "amountOz": 1.0,
+    "role": "base"
+  },
+  {
+    "cocktailId": "grove-negroni",
+    "sortOrder": 2,
+    "ingredientId": "carpano-antica",
+    "amountOz": 1.0,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "grove-negroni",
+    "sortOrder": 3,
+    "ingredientId": "campari",
+    "amountOz": 1.0,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "wood-sidecar",
+    "sortOrder": 1,
+    "ingredientId": "cognac",
+    "amountOz": 2.0,
+    "role": "base"
+  },
+  {
+    "cocktailId": "wood-sidecar",
+    "sortOrder": 2,
+    "ingredientId": "cointreau",
+    "amountOz": 0.75,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "wood-sidecar",
+    "sortOrder": 3,
+    "ingredientId": "lemon-juice",
+    "amountOz": 0.75,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "wood-sidecar",
+    "sortOrder": 4,
+    "ingredientId": "simple-syrup",
+    "amountOz": 0.25,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "fife-creek-aperol-spritz",
+    "sortOrder": 1,
+    "ingredientId": "aperol",
+    "amountOz": 1.5,
+    "role": "base"
+  },
+  {
+    "cocktailId": "fife-creek-aperol-spritz",
+    "sortOrder": 2,
+    "ingredientId": "champagne-mixer",
+    "amountOz": 2.0,
+    "role": "mixer"
+  },
+  {
+    "cocktailId": "fife-creek-aperol-spritz",
+    "sortOrder": 3,
+    "ingredientId": "soda-water",
+    "amountOz": 1.0,
+    "role": "mixer"
+  },
+  {
+    "cocktailId": "colonel-armstrong-old-fashioned",
+    "sortOrder": 1,
+    "ingredientId": "rye",
+    "amountOz": 2.0,
+    "role": "base"
+  },
+  {
+    "cocktailId": "colonel-armstrong-old-fashioned",
+    "sortOrder": 2,
+    "ingredientId": "old-fashioned-syrup",
+    "amountOz": 1.0,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "colonel-armstrong-old-fashioned",
+    "sortOrder": 3,
+    "ingredientId": "angostura",
+    "amountOz": 0.06,
+    "role": "bitters"
+  },
+  {
+    "cocktailId": "russian-river-espresso-martini",
+    "sortOrder": 1,
+    "ingredientId": "vodka",
+    "amountOz": 1.0,
+    "role": "base"
+  },
+  {
+    "cocktailId": "russian-river-espresso-martini",
+    "sortOrder": 2,
+    "ingredientId": "kahlua",
+    "amountOz": 1.0,
+    "role": "modifier"
+  },
+  {
+    "cocktailId": "russian-river-espresso-martini",
+    "sortOrder": 3,
+    "ingredientId": "espresso",
+    "amountOz": 1.0,
+    "role": "mixer"
+  },
+  {
+    "cocktailId": "russian-river-espresso-martini",
+    "sortOrder": 4,
+    "ingredientId": "simple-syrup",
+    "amountOz": 0.25,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "grapefruit-ranch-water",
+    "sortOrder": 1,
+    "ingredientId": "tequila-blanco",
+    "amountOz": 1.5,
+    "role": "base"
+  },
+  {
+    "cocktailId": "grapefruit-ranch-water",
+    "sortOrder": 2,
+    "ingredientId": "simple-syrup",
+    "amountOz": 1.0,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "grapefruit-ranch-water",
+    "sortOrder": 3,
+    "ingredientId": "lime-juice",
+    "amountOz": 0.5,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "grapefruit-ranch-water",
+    "sortOrder": 4,
+    "ingredientId": "grapefruit-soda",
+    "amountOz": 3.0,
+    "role": "mixer"
+  },
+  {
+    "cocktailId": "vineyard-french-75",
+    "sortOrder": 1,
+    "ingredientId": "gin",
+    "amountOz": 1.0,
+    "role": "base"
+  },
+  {
+    "cocktailId": "vineyard-french-75",
+    "sortOrder": 2,
+    "ingredientId": "lemon-juice",
+    "amountOz": 0.5,
+    "role": "acid"
+  },
+  {
+    "cocktailId": "vineyard-french-75",
+    "sortOrder": 3,
+    "ingredientId": "simple-syrup",
+    "amountOz": 0.5,
+    "role": "sweetener"
+  },
+  {
+    "cocktailId": "vineyard-french-75",
+    "sortOrder": 4,
+    "ingredientId": "champagne-mixer",
+    "amountOz": 3.0,
+    "role": "mixer"
+  },
+  {
+    "cocktailId": "fog-vodka-martini",
+    "sortOrder": 1,
+    "ingredientId": "vodka",
+    "amountOz": 2.0,
+    "role": "base"
+  },
+  {
+    "cocktailId": "hemingway-death-in-the-afternoon",
+    "sortOrder": 1,
+    "ingredientId": "absinthe",
+    "amountOz": 2.0,
+    "role": "base"
+  },
+  {
+    "cocktailId": "hemingway-death-in-the-afternoon",
+    "sortOrder": 2,
+    "ingredientId": "champagne-mixer",
+    "amountOz": 3.0,
+    "role": "mixer"
+  }
+]

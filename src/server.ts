@@ -1,15 +1,23 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { pairDish } from "./engines/pairing.js";
 import { inspectVarietal, VarietalLookupError } from "./engines/varietal.js";
+import { AvaLookupError, inspectAva } from "./engines/ava.js";
+import { searchWineries, WineryLookupError } from "./engines/wineries.js";
 import { balanceCocktail, CocktailLookupError } from "./engines/cocktail.js";
 import { swapBarIngredient } from "./engines/swap.js";
 import { defaultCellarPath, manageCellar } from "./engines/cellar.js";
+import { BarLookupError, defaultBarPath, manageBar } from "./engines/bar.js";
+import { findCocktails } from "./engines/find-cocktails.js";
 import { errorResult, jsonResult } from "./lib/result.js";
 import {
   balanceCocktailSchema,
+  findCocktailsSchema,
+  inspectAvaSchema,
   inspectVarietalSchema,
+  manageBarSchema,
   manageCellarSchema,
   pairDishSchema,
+  searchWineriesSchema,
   swapBarIngredientSchema,
 } from "./schemas.js";
 import { normalizeTier } from "./lib/tiers.js";
@@ -20,11 +28,13 @@ export const SERVER_VERSION = "0.1.0";
 
 export interface CreateServerOptions {
   cellarPath?: string;
+  barPath?: string;
   currentYear?: number;
 }
 
 export function createServer(options: CreateServerOptions = {}): McpServer {
   const cellarPath = options.cellarPath ?? defaultCellarPath();
+  const barPath = options.barPath ?? defaultBarPath();
   const server = new McpServer({
     name: SERVER_NAME,
     version: SERVER_VERSION,
@@ -72,6 +82,46 @@ export function createServer(options: CreateServerOptions = {}): McpServer {
   );
 
   server.registerTool(
+    "inspect_ava",
+    {
+      title: "Inspect or search US AVAs",
+      description:
+        "Look up a US AVA by name, id, aka, or CFR section, or search AVAs by state, county, macro region, varietal, or keyword. Detail results include official TTB metadata and, for curated AVAs, climate, soils, linked varietals, featured wineries, and notable wines.",
+      inputSchema: inspectAvaSchema,
+    },
+    async (args) => {
+      try {
+        return jsonResult(inspectAva(args));
+      } catch (error) {
+        if (error instanceof AvaLookupError) {
+          return errorResult(error.message, { suggestions: error.suggestions });
+        }
+        throw error;
+      }
+    },
+  );
+
+  server.registerTool(
+    "search_wineries",
+    {
+      title: "Search US TTB-permitted wineries",
+      description:
+        "Search the local catalog of US TTB-permitted wineries by name, legal name, permit number, city, state, or AVA. Supports featured-only filtering, pagination, and linked notable wines.",
+      inputSchema: searchWineriesSchema,
+    },
+    async (args) => {
+      try {
+        return jsonResult(searchWineries(args));
+      } catch (error) {
+        if (error instanceof WineryLookupError) {
+          return errorResult(error.message);
+        }
+        throw error;
+      }
+    },
+  );
+
+  server.registerTool(
     "balance_cocktail",
     {
       title: "Balance a cocktail recipe",
@@ -110,6 +160,60 @@ export function createServer(options: CreateServerOptions = {}): McpServer {
       inputSchema: swapBarIngredientSchema,
     },
     async (args) => jsonResult(swapBarIngredient(args)),
+  );
+
+  server.registerTool(
+    "manage_bar",
+    {
+      title: "Manage a local home bar",
+      description:
+        "Add, update, remove, list, or flag low-stock bottles in a local JSON bar. what_can_i_make remains available and delegates to the cocktail matcher.",
+      inputSchema: manageBarSchema,
+    },
+    async (args) => {
+      try {
+        return jsonResult(
+          await manageBar(
+            {
+              action: args.action,
+              item: args.item,
+              itemId: args.itemId,
+              quantity: args.quantity,
+              category: args.category,
+            },
+            barPath,
+          ),
+        );
+      } catch (error) {
+        if (error instanceof BarLookupError) {
+          return errorResult(error.message, { suggestions: error.suggestions });
+        }
+        if (error instanceof Error) {
+          return errorResult(error.message);
+        }
+        throw error;
+      }
+    },
+  );
+
+  server.registerTool(
+    "find_cocktails",
+    {
+      title: "Find cocktails from bar stock",
+      description:
+        "Read-only cocktail discovery against 63 recipes. Uses saved bar.json by default, or an optional barItems override. Shelf bottles can block Ready to Make; pantry items are listed separately.",
+      inputSchema: findCocktailsSchema,
+    },
+    async (args) => {
+      try {
+        return jsonResult(await findCocktails(args, barPath));
+      } catch (error) {
+        if (error instanceof Error) {
+          return errorResult(error.message);
+        }
+        throw error;
+      }
+    },
   );
 
   server.registerTool(

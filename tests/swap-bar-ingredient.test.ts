@@ -56,4 +56,24 @@ describe("swap_bar_ingredient", () => {
     }
     expect(result.suggestions[0]).toBe("Campari");
   });
+
+  it("covers Kahlúa and coffee liqueur with practical stand-ins", () => {
+    const result = swapBarIngredient({
+      ingredient: "Kahlúa",
+      cocktailContext: "Espresso Martini",
+    });
+    expect(result.matchedIngredient).toMatch(/Kahlúa|coffee liqueur/i);
+    const substitutes = result.substitutions.map((option) => option.substitute).join(" ");
+    expect(substitutes).toMatch(/Mr Black/i);
+    expect(substitutes).toMatch(/Tia Maria/i);
+    expect(substitutes).toMatch(/espresso/i);
+    expect(result.notes.join(" ")).toMatch(/Espresso Martini/i);
+  });
+
+  it("ranks unmatched fallback suggestions by category relevance", () => {
+    const result = swapBarIngredient({ ingredient: "mystery amaro xyz" });
+    expect(result.matchedIngredient).toBeNull();
+    expect(result.suggestions.slice(0, 3).join(" ")).toMatch(/Amaro|Averna|Fernet|Cynar|Montenegro|Nonino/i);
+  });
 });
+

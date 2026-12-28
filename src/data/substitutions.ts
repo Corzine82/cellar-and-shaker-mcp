@@ -691,6 +691,37 @@ export const SUBSTITUTIONS: SubstitutionRecord[] = [
     ],
   },
   {
+    id: "kahlua",
+    name: "Kahlúa / coffee liqueur",
+    aliases: ["kahlua", "kahlúa", "coffee liqueur", "coffee liquer", "tia maria", "mr black"],
+    substitutions: [
+      {
+        substitute: "Mr Black",
+        ratio: "1:1, then add a barspoon of simple syrup if the drink tastes dry",
+        abvDelta: "Higher proof (about 23% vs 20%)",
+        sweetnessDelta: "Less sweet",
+        flavorTradeoffs: "Drier, more bitter cold-brew coffee; less vanilla rum sweetness",
+        bartenderTip: "In an Espresso Martini, keep the espresso and vodka constant and only retune the coffee liqueur.",
+      },
+      {
+        substitute: "Tia Maria",
+        ratio: "1:1",
+        abvDelta: "Similar or slightly lower",
+        sweetnessDelta: "Similar, often a touch drier",
+        flavorTradeoffs: "More vanilla and spice, slightly lighter coffee body",
+        bartenderTip: "Works 1:1 in a White Russian or Espresso Martini; taste before adding extra syrup.",
+      },
+      {
+        substitute: "Espresso + demerara syrup + rum or vodka",
+        ratio: "0.5 oz fresh espresso + 0.25 oz demerara syrup (1:1) + 0.25 oz rum or vodka per 1 oz coffee liqueur",
+        abvDelta: "Lower unless the spirit is overproof",
+        sweetnessDelta: "Can be matched with demerara",
+        flavorTradeoffs: "Fresher coffee, less bottled sweetness, more control over proof",
+        bartenderTip: "Shake hard so the espresso and syrup emulsify; use rum for a rounder White Russian and vodka for a drier Espresso Martini.",
+      },
+    ],
+  },
+  {
     id: "absinthe",
     name: "Absinthe",
     aliases: ["absinthe verte", "pastis"],

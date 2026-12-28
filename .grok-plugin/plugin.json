@@ -1,0 +1,13 @@
+{
+  "name": "cellar-and-shaker",
+  "version": "0.1.0",
+  "description": "Local MCP server for wine pairing, AVA lookup, winery search, cocktail balance, bar substitutions, and cellar tracking.",
+  "author": {
+    "name": "Cory Hall",
+    "url": "https://github.com/Corzine82"
+  },
+  "homepage": "https://github.com/Corzine82/cellar-and-shaker-mcp",
+  "repository": "https://github.com/Corzine82/cellar-and-shaker-mcp",
+  "license": "MIT",
+  "keywords": ["cellar-and-shaker", "cellar-and-shaker-mcp"]
+}

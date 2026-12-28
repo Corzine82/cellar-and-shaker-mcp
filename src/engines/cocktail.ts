@@ -77,8 +77,38 @@ export interface ResolvedIngredient {
 export interface CocktailBalanceInput {
   ingredients: CocktailIngredientInput[];
   method: CocktailMethod;
-  style?: CocktailStyle;
+  style?: CocktailStyle | string;
   servings?: number;
+}
+
+const STYLE_ALIASES: Record<string, CocktailStyle> = {
+  daiquiri: "sour",
+  "whiskey sour": "sour",
+  "whisky sour": "sour",
+  sour: "sour",
+  negroni: "spirit-forward",
+  manhattan: "spirit-forward",
+  "old fashioned": "spirit-forward",
+  "old-fashioned": "spirit-forward",
+  "spirit forward": "spirit-forward",
+  "spirit-forward": "spirit-forward",
+  margarita: "daisy",
+  sidecar: "daisy",
+  daisy: "daisy",
+  "gin and tonic": "highball",
+  "gin & tonic": "highball",
+  "gin tonic": "highball",
+  collins: "highball",
+  "tom collins": "highball",
+  highball: "highball",
+  "mai tai": "tiki",
+  maitai: "tiki",
+  tiki: "tiki",
+};
+
+export function normalizeCocktailStyle(value: string): CocktailStyle | undefined {
+  const key = value.trim().toLowerCase().replace(/[_]+/g, " ").replace(/\s+/g, " ");
+  return STYLE_ALIASES[key] ?? STYLE_ALIASES[key.replace(/ /g, "-")];
 }
 
 export interface CocktailBalanceResult {
@@ -206,7 +236,7 @@ export function balanceCocktail(input: CocktailBalanceInput): CocktailBalanceRes
   const finalAcidPercent = (acidG / finalVolumeMl) * 100;
   const sugarToAcidRatio = finalAcidPercent > 0.05 ? finalSugarPercent / finalAcidPercent : null;
 
-  const style = input.style ?? inferStyle(resolved, input.method);
+  const style = resolveStyle(input.style) ?? inferStyle(resolved, input.method);
   const targets = STYLE_TARGETS[style];
   const { imbalances, adjustments } = diagnose({
     style,
@@ -273,26 +303,26 @@ function diagnose(args: {
   const adjustments: string[] = [];
   const { targets } = args;
 
-  if (args.finalAbvPercent > targets.abv[1]) {
+  if (outsideRange(args.finalAbvPercent, targets.abv, 1) === "above") {
     imbalances.push(`too strong: ${round(args.finalAbvPercent, 1)}% ABV is above the ${args.style} range`);
     adjustments.push("Lengthen with a non-alcoholic mixer, add dilution, or shorten the spirit pour by about 0.25 oz.");
-  } else if (args.finalAbvPercent < targets.abv[0]) {
+  } else if (outsideRange(args.finalAbvPercent, targets.abv, 1) === "below") {
     imbalances.push(`too weak: ${round(args.finalAbvPercent, 1)}% ABV is below the ${args.style} range`);
     adjustments.push("Increase the base spirit by about 0.25 oz or reduce mixer/juice.");
   }
 
-  if (args.finalSugarPercent > targets.sugarPercent[1]) {
+  if (outsideRange(args.finalSugarPercent, targets.sugarPercent, 1) === "above") {
     imbalances.push(`too sweet: ${round(args.finalSugarPercent, 1)}% sugar is above the ${args.style} range`);
     adjustments.push("Cut syrup by 0.125–0.25 oz, or add 0.125 oz citrus if the style allows.");
-  } else if (args.finalSugarPercent < targets.sugarPercent[0]) {
+  } else if (outsideRange(args.finalSugarPercent, targets.sugarPercent, 1) === "below") {
     imbalances.push(`not sweet enough: ${round(args.finalSugarPercent, 1)}% sugar is below the ${args.style} range`);
     adjustments.push("Add 0.125–0.25 oz simple syrup (1:1) or a richer sweetener at a smaller dose.");
   }
 
-  if (args.finalAcidPercent > targets.acidPercent[1]) {
+  if (outsideRange(args.finalAcidPercent, targets.acidPercent, 2) === "above") {
     imbalances.push(`too tart: ${round(args.finalAcidPercent, 2)}% acid is above the ${args.style} range`);
     adjustments.push("Reduce citrus by 0.125 oz or add a barspoon of syrup to restore balance.");
-  } else if (args.finalAcidPercent < targets.acidPercent[0]) {
+  } else if (outsideRange(args.finalAcidPercent, targets.acidPercent, 2) === "below") {
     imbalances.push(`low acid: ${round(args.finalAcidPercent, 2)}% acid is below the ${args.style} range`);
     adjustments.push("Add 0.125–0.25 oz fresh lemon or lime juice.");
   }
@@ -301,10 +331,10 @@ function diagnose(args: {
     args.sugarToAcidRatio !== null &&
     (args.style === "sour" || args.style === "daisy" || args.style === "tiki")
   ) {
-    if (args.sugarToAcidRatio > targets.sugarAcidRatio[1]) {
+    if (outsideRange(args.sugarToAcidRatio, targets.sugarAcidRatio, 1) === "above") {
       imbalances.push(`sugar-to-acid ratio ${round(args.sugarToAcidRatio, 1)} is high; the drink will taste candy-sweet`);
       adjustments.push("Raise acid or lower sugar until the ratio sits nearer 8–12 for a sour.");
-    } else if (args.sugarToAcidRatio < targets.sugarAcidRatio[0]) {
+    } else if (outsideRange(args.sugarToAcidRatio, targets.sugarAcidRatio, 1) === "below") {
       imbalances.push(`sugar-to-acid ratio ${round(args.sugarToAcidRatio, 1)} is low; the drink will taste sharp`);
       adjustments.push("Add a barspoon or two of syrup, or slightly reduce citrus.");
     }
@@ -327,4 +357,27 @@ function diagnose(args: {
   }
 
   return { imbalances, adjustments };
+}
+
+function resolveStyle(style: CocktailBalanceInput["style"]): CocktailStyle | undefined {
+  if (!style) return undefined;
+  if (style in STYLE_TARGETS) return style as CocktailStyle;
+  const normalized = normalizeCocktailStyle(style);
+  if (!normalized) {
+    throw new Error(
+      `Unknown cocktail style "${style}". Use sour, spirit-forward, highball, tiki, daisy, or a common alias such as daiquiri, negroni, margarita, collins, or mai tai.`,
+    );
+  }
+  return normalized;
+}
+
+function outsideRange(
+  value: number,
+  range: [number, number],
+  digits: number,
+): "above" | "below" | null {
+  const rounded = round(value, digits);
+  if (rounded > round(range[1], digits)) return "above";
+  if (rounded < round(range[0], digits)) return "below";
+  return null;
 }

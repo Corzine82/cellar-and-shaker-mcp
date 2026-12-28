@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "cellar-and-shaker": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${GROK_PLUGIN_ROOT}/plugin/server.js"]
+    }
+  }
+}

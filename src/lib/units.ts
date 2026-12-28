@@ -3,12 +3,24 @@ import type { VolumeUnit } from "../types.js";
 /** US fluid ounce in milliliters. */
 export const ML_PER_OZ = 29.5735295625;
 
+/** One dash is treated as 1/32 of a US fluid ounce. */
+export const ML_PER_DASH = ML_PER_OZ / 32;
+
+/** One barspoon is treated as 5 ml. */
+export const ML_PER_BARSPOON = 5;
+
 export function toMl(amount: number, unit: VolumeUnit): number {
-  return unit === "ml" ? amount : amount * ML_PER_OZ;
+  if (unit === "ml") return amount;
+  if (unit === "dash") return amount * ML_PER_DASH;
+  if (unit === "barspoon") return amount * ML_PER_BARSPOON;
+  return amount * ML_PER_OZ;
 }
 
 export function fromMl(amountMl: number, unit: VolumeUnit): number {
-  return unit === "ml" ? amountMl : amountMl / ML_PER_OZ;
+  if (unit === "ml") return amountMl;
+  if (unit === "dash") return amountMl / ML_PER_DASH;
+  if (unit === "barspoon") return amountMl / ML_PER_BARSPOON;
+  return amountMl / ML_PER_OZ;
 }
 
 export function round(value: number, digits = 2): number {
