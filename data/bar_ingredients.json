@@ -1122,5 +1122,109 @@
     "abv": 0.0,
     "sugarPercent": 10.0,
     "acidPercent": 0.0
+  },
+  {
+    "id": "old-fashioned-mixer",
+    "name": "Old Fashioned mixer",
+    "aliases": [
+      "old fashioned mix",
+      "classic old fashioned mixer",
+      "classic old fashioned mix",
+      "demerara old fashioned mixer",
+      "old fashioned cocktail mixer"
+    ],
+    "category": "mixer",
+    "abv": 0,
+    "sugarPercent": 50,
+    "acidPercent": 0.2,
+    "defaultPourOz": 0.5,
+    "pairedSpiritOz": 2
+  },
+  {
+    "id": "manhattan-mixer",
+    "name": "Manhattan mixer",
+    "aliases": [
+      "manhattan mix",
+      "manhattan cocktail mixer"
+    ],
+    "category": "mixer",
+    "abv": 0,
+    "sugarPercent": 35,
+    "acidPercent": 0.4,
+    "defaultPourOz": 1,
+    "pairedSpiritOz": 2
+  },
+  {
+    "id": "espresso-martini-mixer",
+    "name": "Espresso martini mixer",
+    "aliases": [
+      "espresso martini mix",
+      "espresso martini cocktail mixer"
+    ],
+    "category": "mixer",
+    "abv": 0,
+    "sugarPercent": 40,
+    "acidPercent": 0.3,
+    "defaultPourOz": 1.5,
+    "pairedSpiritOz": 2
+  },
+  {
+    "id": "bloody-mary-mix",
+    "name": "Bloody Mary mix",
+    "aliases": [
+      "bloody mary mixer",
+      "bloody mary cocktail mix"
+    ],
+    "category": "mixer",
+    "abv": 0,
+    "sugarPercent": 4,
+    "acidPercent": 0.6,
+    "defaultPourOz": 4,
+    "pairedSpiritOz": 1.5
+  },
+  {
+    "id": "margarita-mix",
+    "name": "Margarita mix",
+    "aliases": [
+      "margarita mixer",
+      "margarita cocktail mix"
+    ],
+    "category": "mixer",
+    "abv": 0,
+    "sugarPercent": 15,
+    "acidPercent": 1.5,
+    "defaultPourOz": 3,
+    "pairedSpiritOz": 1.5
+  },
+  {
+    "id": "sour-mix",
+    "name": "Sour mix",
+    "aliases": [
+      "sweet and sour mix",
+      "sweet & sour mix",
+      "whiskey sour mix",
+      "sour mixer"
+    ],
+    "category": "mixer",
+    "abv": 0,
+    "sugarPercent": 30,
+    "acidPercent": 2.5,
+    "defaultPourOz": 2,
+    "pairedSpiritOz": 2
+  },
+  {
+    "id": "pina-colada-mix",
+    "name": "Piña Colada mix",
+    "aliases": [
+      "pina colada mix",
+      "pina colada mixer",
+      "piña colada mixer"
+    ],
+    "category": "mixer",
+    "abv": 0,
+    "sugarPercent": 20,
+    "acidPercent": 0.5,
+    "defaultPourOz": 4,
+    "pairedSpiritOz": 2
   }
 ]

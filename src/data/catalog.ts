@@ -261,6 +261,8 @@ export function loadBarIngredients(): BarIngredientRecord[] {
     abv: row.abv,
     sugarPercent: row.sugarPercent,
     acidPercent: row.acidPercent,
+    ...(row.defaultPourOz !== undefined ? { defaultPourOz: row.defaultPourOz } : {}),
+    ...(row.pairedSpiritOz !== undefined ? { pairedSpiritOz: row.pairedSpiritOz } : {}),
   }));
   return barIngredients;
 }

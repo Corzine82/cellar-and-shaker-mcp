@@ -7,6 +7,7 @@ import {
 } from "./bar-match.js";
 import { defaultBarPath, readBar, writeBar } from "./bar-store.js";
 import { findCocktails, isBarItemAvailable } from "./find-cocktails.js";
+import { pourFromServings, withPourRatio } from "./pour-ratio.js";
 import { swapBarIngredient } from "./swap.js";
 import type { BarItem, BarItemCategory, BarOpenFill } from "../types.js";
 
@@ -24,6 +25,12 @@ export interface ManageBarItemInput {
   sealedCount?: number;
   openFill?: BarOpenFill;
   bottleSizeMl?: number;
+  /** Pour per cocktail in US fl oz. Overrides the label-based estimate and the catalog default. */
+  defaultPourOz?: number;
+  /** Typical spirit pour paired with this mixer, in US fl oz. */
+  pairedSpiritOz?: number;
+  /** Cocktails the bottle makes (label). With bottleSizeMl, estimates defaultPourOz when it is omitted. */
+  servingsPerBottle?: number;
   notes?: string;
 }
 
@@ -83,7 +90,7 @@ async function addItem(input: ManageBarInput, barPath: string): Promise<unknown>
   await writeBar(barPath, bar);
   return {
     action: "add",
-    item,
+    item: withPourRatio(item),
     matchedIngredient: matched
       ? { id: matched.id, name: matched.name, category: matched.category }
       : null,
@@ -125,6 +132,15 @@ async function updateItem(input: ManageBarInput, barPath: string): Promise<unkno
     if (input.item.abv === undefined) item.abv = input.item.proof / 2;
   }
   if (input.item.bottleSizeMl !== undefined) item.bottleSizeMl = input.item.bottleSizeMl;
+  if (input.item.servingsPerBottle !== undefined) item.servingsPerBottle = input.item.servingsPerBottle;
+  if (input.item.pairedSpiritOz !== undefined) item.pairedSpiritOz = input.item.pairedSpiritOz;
+  if (input.item.defaultPourOz !== undefined) {
+    item.defaultPourOz = input.item.defaultPourOz;
+  } else if (input.item.bottleSizeMl !== undefined || input.item.servingsPerBottle !== undefined) {
+    // Re-estimate from the label when size or servings change and no explicit pour is given.
+    const estimated = pourFromServings(item.bottleSizeMl, item.servingsPerBottle);
+    if (estimated !== undefined) item.defaultPourOz = estimated;
+  }
   if (input.item.notes !== undefined) item.notes = input.item.notes;
   if (input.item.sealedCount !== undefined) item.sealedCount = input.item.sealedCount;
   if (input.item.openFill !== undefined) item.openFill = input.item.openFill;
@@ -134,7 +150,7 @@ async function updateItem(input: ManageBarInput, barPath: string): Promise<unkno
   await writeBar(barPath, bar);
   return {
     action: "update",
-    item,
+    item: withPourRatio(item),
     inventoryCount: bar.items.length,
     barPath,
   };
@@ -189,7 +205,7 @@ async function listItems(barPath: string, category?: BarItemCategory): Promise<u
     barPath,
     itemCount: items.length,
     totalQuantity: items.reduce((sum, item) => sum + item.quantity, 0),
-    items,
+    items: items.map(withPourRatio),
   };
 }
 
@@ -200,7 +216,7 @@ async function lowStock(barPath: string): Promise<unknown> {
     action: "low_stock",
     barPath,
     itemCount: items.length,
-    items,
+    items: items.map(withPourRatio),
   };
 }
 
@@ -269,6 +285,14 @@ function buildItem(input: ManageBarItemInput & { name: string; category: BarItem
     item.abv = input.abv;
   }
   if (input.bottleSizeMl !== undefined) item.bottleSizeMl = input.bottleSizeMl;
+  if (input.servingsPerBottle !== undefined) item.servingsPerBottle = input.servingsPerBottle;
+  if (input.pairedSpiritOz !== undefined) item.pairedSpiritOz = input.pairedSpiritOz;
+  if (input.defaultPourOz !== undefined) {
+    item.defaultPourOz = input.defaultPourOz;
+  } else {
+    const estimated = pourFromServings(input.bottleSizeMl, input.servingsPerBottle);
+    if (estimated !== undefined) item.defaultPourOz = estimated;
+  }
   if (input.notes) item.notes = input.notes;
   if (input.sealedCount !== undefined) item.sealedCount = input.sealedCount;
   if (input.openFill) item.openFill = input.openFill;

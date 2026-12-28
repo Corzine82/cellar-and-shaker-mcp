@@ -60,7 +60,7 @@ The AVA, winery, bar-ingredient, and cocktail catalogs live in `data/` and load 
 
 ### `balance_cocktail`
 
-Takes ingredients with `name`, `amount`, and `unit` (`oz`, `ml`, `dash`, or `barspoon`), plus a `method` (`shaken`, `stirred`, `built`, `blended`). A local table of 98 spirits, liqueurs, vermouths, amari, juices, and syrups means you can pass names like `gin`, `lemon juice`, `simple syrup (1:1)`, `green Chartreuse`, `Campari`, or `sweet vermouth`. Override `abv`, `sugarPercent`, or `acidPercent` when a bottle is off-spec.
+Takes ingredients with `name`, `amount`, and `unit` (`oz`, `ml`, `dash`, or `barspoon`), plus a `method` (`shaken`, `stirred`, `built`, `blended`). A local table of 105 spirits, liqueurs, vermouths, amari, juices, and syrups means you can pass names like `gin`, `lemon juice`, `simple syrup (1:1)`, `green Chartreuse`, `Campari`, or `sweet vermouth`. Override `abv`, `sugarPercent`, or `acidPercent` when a bottle is off-spec.
 
 The calculator estimates method-based dilution, final volume, ABV %, sugar %, titratable acid %, and sugar-to-acid ratio, then compares the drink with style targets (`sour`, `spirit-forward`, `highball`, `tiki`, `daisy`). Common aliases such as `daiquiri`, `negroni`, `margarita`, `collins`, and `mai tai` map onto those targets. Range checks use the same rounded precision that is displayed, so a displayed `1.15%` is not flagged as above a `1.15` ceiling. It flags imbalances and suggests concrete adjustments. If `servings` is greater than 1, it also returns scaled batch measurements and pre-dilution water.
 
@@ -98,14 +98,14 @@ Actions:
 
 | Action | What it does |
 | --- | --- |
-| `add` | Add a bottle or ingredient (`name`, optional `brand`, `category`, `sealedCount`, `openFill`, `quantity`, `bottleSizeMl`, `proof`, `notes`) |
+| `add` | Add a bottle or ingredient (`name`, optional `brand`, `category`, `sealedCount`, `openFill`, `quantity`, `bottleSizeMl`, `proof`, `notes`, and for commercial mixers `defaultPourOz`, `pairedSpiritOz`, `servingsPerBottle`) |
 | `update` | Change fill, backups, proof, or notes by `itemId` |
 | `remove` | Remove or decrement an item by `itemId` |
 | `list` | Show inventory, optionally filtered by `category` |
 | `low_stock` | Flag items with 0 sealed backups and an open bottle at `1/4`, `Low`, or empty |
 | `what_can_i_make` | Compatibility alias that delegates to the cocktail matcher |
 
-`name` is fuzzy-matched to the 98-ingredient catalog; unmatched names return closest suggestions. `openFill` accepts `Full`, `3/4`, `1/2`, `1/4`, or `Low`. Writes are atomic (temp file + rename). A missing file is treated as an empty bar.
+`name` is fuzzy-matched to the 105-ingredient catalog; unmatched names return closest suggestions. Commercial cocktail mixers in the catalog carry a standard pour: Old Fashioned mixer `0.5 oz` per `2 oz` spirit, Manhattan mixer `1 oz` per `2 oz`, Espresso martini mixer `1.5 oz` per `2 oz`, Sour mix `2 oz` per `2 oz`, Margarita mix `3 oz` per `1.5 oz`, and Bloody Mary mix and Piña Colada mix `4 oz`. A bottle can override that with `defaultPourOz` / `pairedSpiritOz`; if only `bottleSizeMl` and `servingsPerBottle` are given (for example a label that says 375 mL makes 25 cocktails), `defaultPourOz` is estimated as bottle size divided by servings. `add`, `update`, `list`, and `low_stock` return `effectiveDefaultPourOz`, `effectivePairedSpiritOz`, and `pourRatioSource` (`bottle` or `catalog`) whenever the bottle or its catalog match has a pour. `openFill` accepts `Full`, `3/4`, `1/2`, `1/4`, or `Low`. Writes are atomic (temp file + rename). A missing file is treated as an empty bar.
 
 ### `find_cocktails`
 
@@ -113,7 +113,7 @@ Read-only discovery against 63 recipes and 226 ingredient links. Uses saved `bar
 
 Optional inputs: `query`, `baseSpirit`, `ingredient`, `maxMissing` (`0` = Ready to Make, `1` = missing one shelf bottle), `includeRecipe`, `shoppingList`, `barItems`.
 
-Shelf bottles (`spirit`, `liqueur`, `vermouth`, `amaro`) can block Ready to Make. Pantry items (`bitters`, `syrup`, `juice`, `mixer`, `other`, `wine`) never block Ready to Make and are listed as `pantryItems`, `inBarPantryItems`, and `missingPantryItems`. Family matching treats triple sec / Cointreau as orange liqueur, groups rum styles, and allows bourbon/rye whiskey coverage where appropriate. Results sort Ready first, then fewest missing shelf bottles, then classics, then A–Z. `shoppingList: true` ranks missing shelf bottles by how many additional cocktails each unlocks.
+Shelf bottles (`spirit`, `liqueur`, `vermouth`, `amaro`) can block Ready to Make. Pantry items (`bitters`, `syrup`, `juice`, `mixer`, `other`, `wine`) never block Ready to Make and are listed as `pantryItems`, `inBarPantryItems`, and `missingPantryItems`. Family matching treats triple sec / Cointreau as orange liqueur, groups rum styles, and allows bourbon/rye whiskey coverage where appropriate. When a commercial mixer in the bar is made for a drink (for example an Old Fashioned mixer and the Old Fashioned), that result includes `barMixers` with the mixer’s `defaultPourOz`, `pairedSpiritOz`, and `pourRatioSource`. Pantry entries that are themselves catalog mixers with a pour also carry those fields. Results sort Ready first, then fewest missing shelf bottles, then classics, then A–Z. `shoppingList: true` ranks missing shelf bottles by how many additional cocktails each unlocks.
 
 ## Quickstart
 
@@ -278,7 +278,7 @@ On Windows, escape backslashes in paths (`C:\\Users\\you\\cellar-and-shaker-mcp\
 .mcp.json                  stdio MCP launch config for plugin installs
 plugin/server.js           committed Node bundle used by .mcp.json
 skills/cellar-and-shaker/  plugin skill for the nine MCP tools
-data/                      281 official TTB US AVAs, 17,925 TTB-permitted US wineries, 98 bar ingredients, and 63 cocktails
+data/                      281 official TTB US AVAs, 17,925 TTB-permitted US wineries, 105 bar ingredients, and 63 cocktails
 src/
   index.ts          stdio entrypoint
   server.ts         createServer() factory

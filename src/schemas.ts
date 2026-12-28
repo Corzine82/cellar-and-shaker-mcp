@@ -135,6 +135,25 @@ export const manageBarSchema = z.object({
       sealedCount: z.number().int().nonnegative().optional(),
       openFill: barOpenFillSchema.optional(),
       bottleSizeMl: z.number().positive().optional(),
+      defaultPourOz: z
+        .number()
+        .positive()
+        .optional()
+        .describe(
+          "Pour of this bottle per cocktail, in oz. For commercial mixers, use the label pour (e.g. 0.5 for an Old Fashioned mixer). Overrides the bottleSizeMl / servingsPerBottle estimate and the catalog default.",
+        ),
+      pairedSpiritOz: z
+        .number()
+        .positive()
+        .optional()
+        .describe("Typical spirit pour this mixer is paired with, in oz (e.g. 2)"),
+      servingsPerBottle: z
+        .number()
+        .positive()
+        .optional()
+        .describe(
+          "Cocktails the bottle makes, from the label (e.g. 25). With bottleSizeMl and no defaultPourOz, the pour per cocktail is estimated as bottle size / servings.",
+        ),
       notes: z.string().optional(),
     })
     .optional(),

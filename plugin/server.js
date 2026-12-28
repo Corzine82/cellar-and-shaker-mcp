@@ -39840,7 +39840,9 @@ function loadBarIngredients() {
     category: row.category,
     abv: row.abv,
     sugarPercent: row.sugarPercent,
-    acidPercent: row.acidPercent
+    acidPercent: row.acidPercent,
+    ...row.defaultPourOz !== void 0 ? { defaultPourOz: row.defaultPourOz } : {},
+    ...row.pairedSpiritOz !== void 0 ? { pairedSpiritOz: row.pairedSpiritOz } : {}
   }));
   return barIngredients;
 }
@@ -41556,6 +41558,48 @@ function isNotFound2(error62) {
   );
 }
 
+// src/engines/pour-ratio.ts
+var ML_PER_FL_OZ = 29.5735;
+function positive(value) {
+  return typeof value === "number" && Number.isFinite(value) && value > 0;
+}
+function pourFromServings(bottleSizeMl, servingsPerBottle) {
+  if (!positive(bottleSizeMl) || !positive(servingsPerBottle)) return void 0;
+  return Math.round(bottleSizeMl / ML_PER_FL_OZ / servingsPerBottle * 100) / 100;
+}
+function catalogForBarItem(item) {
+  const ingredients = loadBarIngredients();
+  if (item.ingredientId) {
+    const stored = ingredients.find((entry) => entry.id === item.ingredientId);
+    if (stored) return stored;
+  }
+  return resolveBarIngredient(item.name, item.brand, item.category);
+}
+function effectivePourRatio(item, catalog = catalogForBarItem(item)) {
+  if (positive(item.defaultPourOz)) {
+    const ratio = { defaultPourOz: item.defaultPourOz, source: "bottle" };
+    const paired = positive(item.pairedSpiritOz) ? item.pairedSpiritOz : catalog?.pairedSpiritOz;
+    if (positive(paired)) ratio.pairedSpiritOz = paired;
+    return ratio;
+  }
+  if (catalog && positive(catalog.defaultPourOz)) {
+    const ratio = { defaultPourOz: catalog.defaultPourOz, source: "catalog" };
+    const paired = positive(item.pairedSpiritOz) ? item.pairedSpiritOz : catalog.pairedSpiritOz;
+    if (positive(paired)) ratio.pairedSpiritOz = paired;
+    return ratio;
+  }
+  return void 0;
+}
+function withPourRatio(item) {
+  const ratio = effectivePourRatio(item);
+  if (!ratio) return { ...item };
+  const view = { ...item };
+  if (ratio.defaultPourOz !== void 0) view.effectiveDefaultPourOz = ratio.defaultPourOz;
+  if (ratio.pairedSpiritOz !== void 0) view.effectivePairedSpiritOz = ratio.pairedSpiritOz;
+  view.pourRatioSource = ratio.source;
+  return view;
+}
+
 // src/engines/find-cocktails.ts
 var SHELF_CATEGORIES2 = /* @__PURE__ */ new Set(["spirit", "liqueur", "vermouth", "amaro"]);
 var INGREDIENT_FAMILIES = [
@@ -41575,9 +41619,19 @@ async function findCocktails(input2 = {}, barPath) {
   const resolvedBarPath = barPath ?? defaultBarPath();
   const stockItems = usingOverride ? input2.barItems ?? [] : (await readBar(resolvedBarPath)).items;
   const stock = expandStock(stockIngredientIds(stockItems, ingredients));
+  const pourRatios = stockPourRatios(stockItems);
+  const barMixers = stockCommercialMixers(stockItems);
   const includeRecipe = input2.includeRecipe !== false;
   const matches = recipes.map(
-    (recipe) => matchRecipe(recipe, linksByCocktail.get(recipe.id) ?? [], ingredientById, stock, includeRecipe)
+    (recipe) => matchRecipe(
+      recipe,
+      linksByCocktail.get(recipe.id) ?? [],
+      ingredientById,
+      stock,
+      includeRecipe,
+      pourRatios,
+      barMixers
+    )
   ).filter((match) => matchesFilters(match, input2, ingredientById, linksByCocktail)).sort(compareMatches);
   const result = {
     source: usingOverride ? "barItems" : "bar.json",
@@ -41591,7 +41645,7 @@ async function findCocktails(input2 = {}, barPath) {
   }
   return result;
 }
-function matchRecipe(recipe, links, ingredientById, stock, includeRecipe) {
+function matchRecipe(recipe, links, ingredientById, stock, includeRecipe, pourRatios = /* @__PURE__ */ new Map(), barMixers = []) {
   const resolved = links.slice().sort((a, b) => a.sortOrder - b.sortOrder).map((link) => toMatchIngredient(link, ingredientById.get(link.ingredientId)));
   const shelf = resolved.filter((item) => item.shelf);
   const pantryItems = resolved.filter((item) => !item.shelf);
@@ -41600,7 +41654,8 @@ function matchRecipe(recipe, links, ingredientById, stock, includeRecipe) {
     name: item.name,
     category: item.category
   }));
-  const inBarPantryItems = pantryItems.filter((item) => stock.has(item.ingredientId));
+  const inBarPantryItems = pantryItems.filter((item) => stock.has(item.ingredientId)).map((item) => withPantryPour(item, pourRatios.get(item.ingredientId) ?? catalogPour(ingredientById.get(item.ingredientId))));
+  const mixersForDrink = barMixers.filter((mixer) => mixerFitsRecipe(mixer.ingredientId, recipe));
   const missingPantryItems = pantryItems.filter((item) => !stock.has(item.ingredientId));
   const match = {
     id: recipe.id,
@@ -41623,6 +41678,7 @@ function matchRecipe(recipe, links, ingredientById, stock, includeRecipe) {
     missingPantryItems
   };
   if (includeRecipe) match.ingredients = resolved;
+  if (mixersForDrink.length > 0) match.barMixers = mixersForDrink;
   return match;
 }
 function toMatchIngredient(link, ingredient) {
@@ -41712,6 +41768,70 @@ function groupLinks(links) {
     grouped.set(link.cocktailId, current);
   }
   return grouped;
+}
+function catalogPour(ingredient) {
+  if (!ingredient || !(typeof ingredient.defaultPourOz === "number" && ingredient.defaultPourOz > 0)) return void 0;
+  const ratio = { defaultPourOz: ingredient.defaultPourOz, source: "catalog" };
+  if (typeof ingredient.pairedSpiritOz === "number" && ingredient.pairedSpiritOz > 0) {
+    ratio.pairedSpiritOz = ingredient.pairedSpiritOz;
+  }
+  return ratio;
+}
+function withPantryPour(item, ratio) {
+  if (!ratio || ratio.defaultPourOz === void 0) return item;
+  const out = { ...item, defaultPourOz: ratio.defaultPourOz, pourRatioSource: ratio.source };
+  if (ratio.pairedSpiritOz !== void 0) out.pairedSpiritOz = ratio.pairedSpiritOz;
+  return out;
+}
+function isAvailable(item) {
+  return !("quantity" in item) || isBarItemAvailable(item);
+}
+function stockPourRatios(items) {
+  const ratios = /* @__PURE__ */ new Map();
+  for (const item of items) {
+    if (!isAvailable(item)) continue;
+    const catalog = catalogForBarItem(item);
+    if (!catalog) continue;
+    const ratio = effectivePourRatio(item, catalog);
+    if (!ratio) continue;
+    const existing = ratios.get(catalog.id);
+    if (!existing || existing.source === "catalog" && ratio.source === "bottle") {
+      ratios.set(catalog.id, ratio);
+    }
+  }
+  return ratios;
+}
+function stockCommercialMixers(items) {
+  const mixers = [];
+  for (const item of items) {
+    if (!isAvailable(item)) continue;
+    const catalog = catalogForBarItem(item);
+    if (!catalog || catalog.category !== "mixer") continue;
+    const ratio = effectivePourRatio(item, catalog);
+    if (!ratio || ratio.defaultPourOz === void 0) continue;
+    const mixer = {
+      barItemName: item.name,
+      ingredientId: catalog.id,
+      name: catalog.name,
+      defaultPourOz: ratio.defaultPourOz,
+      pourRatioSource: ratio.source
+    };
+    if (item.brand) mixer.brand = item.brand;
+    if (ratio.pairedSpiritOz !== void 0) mixer.pairedSpiritOz = ratio.pairedSpiritOz;
+    if (!mixers.some((entry) => entry.ingredientId === mixer.ingredientId && entry.barItemName === mixer.barItemName)) {
+      mixers.push(mixer);
+    }
+  }
+  return mixers;
+}
+function mixerDrinkKey(ingredientId) {
+  return normalizeQuery(ingredientId.replace(/-(mixer|mix)$/, ""));
+}
+function mixerFitsRecipe(ingredientId, recipe) {
+  const key = mixerDrinkKey(ingredientId);
+  if (!key) return false;
+  const haystack = ` ${normalizeQuery([recipe.id, recipe.name, recipe.family].join(" "))} `;
+  return haystack.includes(` ${key} `);
 }
 function stockIngredientIds(items, ingredients = loadBarIngredients()) {
   const ids = /* @__PURE__ */ new Set();
@@ -41811,7 +41931,7 @@ async function addItem(input2, barPath) {
   await writeBar(barPath, bar);
   return {
     action: "add",
-    item,
+    item: withPourRatio(item),
     matchedIngredient: matched ? { id: matched.id, name: matched.name, category: matched.category } : null,
     inventoryCount: bar.items.length,
     barPath
@@ -41849,6 +41969,14 @@ async function updateItem(input2, barPath) {
     if (input2.item.abv === void 0) item.abv = input2.item.proof / 2;
   }
   if (input2.item.bottleSizeMl !== void 0) item.bottleSizeMl = input2.item.bottleSizeMl;
+  if (input2.item.servingsPerBottle !== void 0) item.servingsPerBottle = input2.item.servingsPerBottle;
+  if (input2.item.pairedSpiritOz !== void 0) item.pairedSpiritOz = input2.item.pairedSpiritOz;
+  if (input2.item.defaultPourOz !== void 0) {
+    item.defaultPourOz = input2.item.defaultPourOz;
+  } else if (input2.item.bottleSizeMl !== void 0 || input2.item.servingsPerBottle !== void 0) {
+    const estimated = pourFromServings(item.bottleSizeMl, item.servingsPerBottle);
+    if (estimated !== void 0) item.defaultPourOz = estimated;
+  }
   if (input2.item.notes !== void 0) item.notes = input2.item.notes;
   if (input2.item.sealedCount !== void 0) item.sealedCount = input2.item.sealedCount;
   if (input2.item.openFill !== void 0) item.openFill = input2.item.openFill;
@@ -41857,7 +41985,7 @@ async function updateItem(input2, barPath) {
   await writeBar(barPath, bar);
   return {
     action: "update",
-    item,
+    item: withPourRatio(item),
     inventoryCount: bar.items.length,
     barPath
   };
@@ -41907,7 +42035,7 @@ async function listItems(barPath, category) {
     barPath,
     itemCount: items.length,
     totalQuantity: items.reduce((sum, item) => sum + item.quantity, 0),
-    items
+    items: items.map(withPourRatio)
   };
 }
 async function lowStock(barPath) {
@@ -41917,7 +42045,7 @@ async function lowStock(barPath) {
     action: "low_stock",
     barPath,
     itemCount: items.length,
-    items
+    items: items.map(withPourRatio)
   };
 }
 async function whatCanIMake(barPath) {
@@ -41969,6 +42097,14 @@ function buildItem(input2, ingredientId) {
     item.abv = input2.abv;
   }
   if (input2.bottleSizeMl !== void 0) item.bottleSizeMl = input2.bottleSizeMl;
+  if (input2.servingsPerBottle !== void 0) item.servingsPerBottle = input2.servingsPerBottle;
+  if (input2.pairedSpiritOz !== void 0) item.pairedSpiritOz = input2.pairedSpiritOz;
+  if (input2.defaultPourOz !== void 0) {
+    item.defaultPourOz = input2.defaultPourOz;
+  } else {
+    const estimated = pourFromServings(input2.bottleSizeMl, input2.servingsPerBottle);
+    if (estimated !== void 0) item.defaultPourOz = estimated;
+  }
   if (input2.notes) item.notes = input2.notes;
   if (input2.sealedCount !== void 0) item.sealedCount = input2.sealedCount;
   if (input2.openFill) item.openFill = input2.openFill;
@@ -42116,6 +42252,13 @@ var manageBarSchema = external_exports.object({
     sealedCount: external_exports.number().int().nonnegative().optional(),
     openFill: barOpenFillSchema.optional(),
     bottleSizeMl: external_exports.number().positive().optional(),
+    defaultPourOz: external_exports.number().positive().optional().describe(
+      "Pour of this bottle per cocktail, in oz. For commercial mixers, use the label pour (e.g. 0.5 for an Old Fashioned mixer). Overrides the bottleSizeMl / servingsPerBottle estimate and the catalog default."
+    ),
+    pairedSpiritOz: external_exports.number().positive().optional().describe("Typical spirit pour this mixer is paired with, in oz (e.g. 2)"),
+    servingsPerBottle: external_exports.number().positive().optional().describe(
+      "Cocktails the bottle makes, from the label (e.g. 25). With bottleSizeMl and no defaultPourOz, the pour per cocktail is estimated as bottle size / servings."
+    ),
     notes: external_exports.string().optional()
   }).optional(),
   itemId: external_exports.string().optional(),
@@ -42277,7 +42420,7 @@ function createServer(options = {}) {
     "manage_bar",
     {
       title: "Manage a local home bar",
-      description: "Add, update, remove, list, or flag low-stock bottles in a local JSON bar. what_can_i_make remains available and delegates to the cocktail matcher.",
+      description: "Add, update, remove, list, or flag low-stock bottles in a local JSON bar. Commercial cocktail mixers can carry a pour ratio: pass defaultPourOz (and pairedSpiritOz), or bottleSizeMl plus servingsPerBottle from the label to estimate it. Returned items include effectiveDefaultPourOz, effectivePairedSpiritOz, and pourRatioSource (bottle or catalog) when a pour is known. what_can_i_make remains available and delegates to the cocktail matcher.",
       inputSchema: manageBarSchema
     },
     async (args) => {

@@ -167,7 +167,7 @@ export function createServer(options: CreateServerOptions = {}): McpServer {
     {
       title: "Manage a local home bar",
       description:
-        "Add, update, remove, list, or flag low-stock bottles in a local JSON bar. what_can_i_make remains available and delegates to the cocktail matcher.",
+        "Add, update, remove, list, or flag low-stock bottles in a local JSON bar. Commercial cocktail mixers can carry a pour ratio: pass defaultPourOz (and pairedSpiritOz), or bottleSizeMl plus servingsPerBottle from the label to estimate it. Returned items include effectiveDefaultPourOz, effectivePairedSpiritOz, and pourRatioSource (bottle or catalog) when a pour is known. what_can_i_make remains available and delegates to the cocktail matcher.",
       inputSchema: manageBarSchema,
     },
     async (args) => {

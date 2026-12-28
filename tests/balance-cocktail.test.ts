@@ -5,7 +5,7 @@ import { ML_PER_OZ, round } from "../src/lib/units.js";
 
 describe("balance_cocktail", () => {
   it("includes a lookup table of 50+ bar ingredients", () => {
-    expect(INGREDIENT_COUNT).toBe(98);
+    expect(INGREDIENT_COUNT).toBe(105);
   });
 
   it("balances a classic Daiquiri as a sour", () => {

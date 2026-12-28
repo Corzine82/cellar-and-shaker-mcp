@@ -4,6 +4,7 @@ import {
   loadCocktailRecipes,
 } from "../data/catalog.js";
 import { isCherryGarnish, isShelfCategory, resolveBarIngredient } from "./bar-match.js";
+import { catalogForBarItem, effectivePourRatio, type PourRatio } from "./pour-ratio.js";
 import { findBestMatch, normalizeQuery } from "../lib/fuzzy.js";
 import type {
   BarIngredientRecord,
@@ -27,6 +28,9 @@ export interface FindCocktailBarItem {
   name: string;
   brand?: string;
   category?: string;
+  ingredientId?: string;
+  defaultPourOz?: number;
+  pairedSpiritOz?: number;
 }
 
 export interface FindCocktailsInput {
@@ -46,6 +50,22 @@ export interface CocktailMatchIngredient {
   amountOz: number;
   role: string;
   shelf: boolean;
+  /** Pour per cocktail (oz) when this pantry item is a commercial mixer with a known ratio. */
+  defaultPourOz?: number;
+  /** Spirit pour (oz) typically paired with that mixer pour. */
+  pairedSpiritOz?: number;
+  pourRatioSource?: "bottle" | "catalog";
+}
+
+/** A commercial mixer in the bar whose drink matches this cocktail (e.g. Old Fashioned mixer for an Old Fashioned). */
+export interface BarMixerMatch {
+  barItemName: string;
+  brand?: string;
+  ingredientId: string;
+  name: string;
+  defaultPourOz: number;
+  pairedSpiritOz?: number;
+  pourRatioSource: "bottle" | "catalog";
 }
 
 export interface CocktailMatch {
@@ -68,6 +88,8 @@ export interface CocktailMatch {
   inBarPantryItems: CocktailMatchIngredient[];
   missingPantryItems: CocktailMatchIngredient[];
   ingredients?: CocktailMatchIngredient[];
+  /** Commercial mixers in the bar made for this drink, with their pour ratios. Only present when non-empty. */
+  barMixers?: BarMixerMatch[];
 }
 
 export interface FindCocktailsResult {
@@ -100,11 +122,21 @@ export async function findCocktails(
     ? input.barItems ?? []
     : (await readBar(resolvedBarPath)).items;
   const stock = expandStock(stockIngredientIds(stockItems, ingredients));
+  const pourRatios = stockPourRatios(stockItems);
+  const barMixers = stockCommercialMixers(stockItems);
 
   const includeRecipe = input.includeRecipe !== false;
   const matches = recipes
     .map((recipe) =>
-      matchRecipe(recipe, linksByCocktail.get(recipe.id) ?? [], ingredientById, stock, includeRecipe),
+      matchRecipe(
+        recipe,
+        linksByCocktail.get(recipe.id) ?? [],
+        ingredientById,
+        stock,
+        includeRecipe,
+        pourRatios,
+        barMixers,
+      ),
     )
     .filter((match) => matchesFilters(match, input, ingredientById, linksByCocktail))
     .sort(compareMatches);
@@ -128,6 +160,8 @@ function matchRecipe(
   ingredientById: Map<string, BarIngredientRecord>,
   stock: Set<string>,
   includeRecipe: boolean,
+  pourRatios: Map<string, PourRatio> = new Map(),
+  barMixers: BarMixerMatch[] = [],
 ): CocktailMatch {
   const resolved = links
     .slice()
@@ -143,7 +177,10 @@ function matchRecipe(
       name: item.name,
       category: item.category,
     }));
-  const inBarPantryItems = pantryItems.filter((item) => stock.has(item.ingredientId));
+  const inBarPantryItems = pantryItems
+    .filter((item) => stock.has(item.ingredientId))
+    .map((item) => withPantryPour(item, pourRatios.get(item.ingredientId) ?? catalogPour(ingredientById.get(item.ingredientId))));
+  const mixersForDrink = barMixers.filter((mixer) => mixerFitsRecipe(mixer.ingredientId, recipe));
   const missingPantryItems = pantryItems.filter((item) => !stock.has(item.ingredientId));
 
   const match: CocktailMatch = {
@@ -167,6 +204,7 @@ function matchRecipe(
     missingPantryItems,
   };
   if (includeRecipe) match.ingredients = resolved;
+  if (mixersForDrink.length > 0) match.barMixers = mixersForDrink;
   return match;
 }
 
@@ -272,6 +310,80 @@ function groupLinks(links: CocktailIngredientLink[]): Map<string, CocktailIngred
     grouped.set(link.cocktailId, current);
   }
   return grouped;
+}
+
+function catalogPour(ingredient: BarIngredientRecord | undefined): PourRatio | undefined {
+  if (!ingredient || !(typeof ingredient.defaultPourOz === "number" && ingredient.defaultPourOz > 0)) return undefined;
+  const ratio: PourRatio = { defaultPourOz: ingredient.defaultPourOz, source: "catalog" };
+  if (typeof ingredient.pairedSpiritOz === "number" && ingredient.pairedSpiritOz > 0) {
+    ratio.pairedSpiritOz = ingredient.pairedSpiritOz;
+  }
+  return ratio;
+}
+
+function withPantryPour(item: CocktailMatchIngredient, ratio: PourRatio | undefined): CocktailMatchIngredient {
+  if (!ratio || ratio.defaultPourOz === undefined) return item;
+  const out: CocktailMatchIngredient = { ...item, defaultPourOz: ratio.defaultPourOz, pourRatioSource: ratio.source };
+  if (ratio.pairedSpiritOz !== undefined) out.pairedSpiritOz = ratio.pairedSpiritOz;
+  return out;
+}
+
+function isAvailable(item: BarItem | FindCocktailBarItem): boolean {
+  return !("quantity" in item) || isBarItemAvailable(item);
+}
+
+/** Pour ratio per stocked catalog ingredient. A bottle's own ratio beats the catalog default. */
+export function stockPourRatios(items: Array<BarItem | FindCocktailBarItem>): Map<string, PourRatio> {
+  const ratios = new Map<string, PourRatio>();
+  for (const item of items) {
+    if (!isAvailable(item)) continue;
+    const catalog = catalogForBarItem(item);
+    if (!catalog) continue;
+    const ratio = effectivePourRatio(item, catalog);
+    if (!ratio) continue;
+    const existing = ratios.get(catalog.id);
+    if (!existing || (existing.source === "catalog" && ratio.source === "bottle")) {
+      ratios.set(catalog.id, ratio);
+    }
+  }
+  return ratios;
+}
+
+/** Commercial mixers (catalog entries with a default pour) currently in the bar. */
+export function stockCommercialMixers(items: Array<BarItem | FindCocktailBarItem>): BarMixerMatch[] {
+  const mixers: BarMixerMatch[] = [];
+  for (const item of items) {
+    if (!isAvailable(item)) continue;
+    const catalog = catalogForBarItem(item);
+    if (!catalog || catalog.category !== "mixer") continue;
+    const ratio = effectivePourRatio(item, catalog);
+    if (!ratio || ratio.defaultPourOz === undefined) continue;
+    const mixer: BarMixerMatch = {
+      barItemName: item.name,
+      ingredientId: catalog.id,
+      name: catalog.name,
+      defaultPourOz: ratio.defaultPourOz,
+      pourRatioSource: ratio.source,
+    };
+    if (item.brand) mixer.brand = item.brand;
+    if (ratio.pairedSpiritOz !== undefined) mixer.pairedSpiritOz = ratio.pairedSpiritOz;
+    if (!mixers.some((entry) => entry.ingredientId === mixer.ingredientId && entry.barItemName === mixer.barItemName)) {
+      mixers.push(mixer);
+    }
+  }
+  return mixers;
+}
+
+/** "old-fashioned-mixer" -> "old fashioned"; "bloody-mary-mix" -> "bloody mary". */
+function mixerDrinkKey(ingredientId: string): string {
+  return normalizeQuery(ingredientId.replace(/-(mixer|mix)$/, ""));
+}
+
+function mixerFitsRecipe(ingredientId: string, recipe: CocktailRecipeRecord): boolean {
+  const key = mixerDrinkKey(ingredientId);
+  if (!key) return false;
+  const haystack = ` ${normalizeQuery([recipe.id, recipe.name, recipe.family].join(" "))} `;
+  return haystack.includes(` ${key} `);
 }
 
 export function stockIngredientIds(

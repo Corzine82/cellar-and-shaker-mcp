@@ -7,7 +7,7 @@ description: Pair wine with food, look up grape, AVA, and winery details, balanc
 
 Use this skill when the user asks which wine fits a dish, whether a bottle is ready to drink, what a US AVA is known for, which TTB-permitted winery matches a name or place, how a cocktail is balanced, what can replace a missing bar ingredient, what is already in their cellar or home bar, or which cocktails they can make.
 
-Call the `cellar-and-shaker` MCP tools and use their returned scores, windows, and ratios. The server runs locally with all 281 official TTB US AVAs (48 with curated terroir and varietal profiles), 17,925 TTB-permitted US wineries, 98 bar ingredients, and 63 cocktail recipes, and needs no credentials.
+Call the `cellar-and-shaker` MCP tools and use their returned scores, windows, and ratios. The server runs locally with all 281 official TTB US AVAs (48 with curated terroir and varietal profiles), 17,925 TTB-permitted US wineries, 105 bar ingredients, and 63 cocktail recipes, and needs no credentials.
 
 ## Tools
 
@@ -67,7 +67,8 @@ Read or update the local bar JSON file.
 
 Required: `action` (`add`, `update`, `remove`, `list`, `low_stock`, `what_can_i_make`).
 
-- `add`: `item` with `name`; optional `brand`, `category`, `sealedCount`, `openFill` (`Full`, `3/4`, `1/2`, `1/4`, `Low`), `quantity`, `bottleSizeMl`, `proof`, `notes`
+- `add`: `item` with `name`; optional `brand`, `category`, `sealedCount`, `openFill` (`Full`, `3/4`, `1/2`, `1/4`, `Low`), `quantity`, `bottleSizeMl`, `proof`, `notes`, `defaultPourOz`, `pairedSpiritOz`, `servingsPerBottle`
+- Commercial cocktail mixers (Old Fashioned mixer, Manhattan mixer, Espresso martini mixer, Sour mix, Margarita mix, Bloody Mary mix, Piña Colada mix) have catalog pour ratios. When logging a bottled mixer, pass its label pour as `defaultPourOz` (and `pairedSpiritOz`), or pass `bottleSizeMl` plus `servingsPerBottle` so the pour is estimated from the label. Use the returned `effectiveDefaultPourOz` instead of a generic mixer pour.
 - `update`: `itemId` plus the fields to change
 - `remove`: `itemId`; optional `quantity`
 - `list`: optional `category` filter

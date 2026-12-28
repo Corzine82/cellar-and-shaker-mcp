@@ -9,7 +9,7 @@ import { findCocktails } from "../src/engines/find-cocktails.js";
 describe("manage_bar", () => {
   it("ships the curated cocktail catalog", () => {
     expect(catalogCounts().cocktails).toBe(63);
-    expect(catalogCounts().barIngredients).toBe(98);
+    expect(catalogCounts().barIngredients).toBe(105);
   });
 
   it("handles a missing file, then adds, lists, matches, and removes bar items", async () => {

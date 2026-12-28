@@ -136,6 +136,10 @@ export interface IngredientChemistry {
   sugarPercent: number;
   /** Approximate titratable acid as grams per 100 ml. */
   acidPercent: number;
+  /** Typical pour of this commercial mixer per cocktail, in US fl oz. */
+  defaultPourOz?: number;
+  /** Typical spirit pour paired with this commercial mixer, in US fl oz. */
+  pairedSpiritOz?: number;
   notes?: string;
 }
 
@@ -272,8 +276,24 @@ export interface BarItem {
   sealedCount?: number;
   openFill?: BarOpenFill;
   bottleSizeMl?: number;
+  /** Pour of this bottle per cocktail, in US fl oz (explicit, or computed from bottle size / servings). */
+  defaultPourOz?: number;
+  /** Typical spirit pour paired with this bottle, in US fl oz. */
+  pairedSpiritOz?: number;
+  /** Number of cocktails the bottle makes, as printed on the label. */
+  servingsPerBottle?: number;
   notes?: string;
   addedAt: string;
+}
+
+/** Where an effective pour ratio came from. */
+export type PourRatioSource = "bottle" | "catalog";
+
+/** A bar item as returned by manage_bar, with the effective pour ratio when one is known. */
+export interface BarItemView extends BarItem {
+  effectiveDefaultPourOz?: number;
+  effectivePairedSpiritOz?: number;
+  pourRatioSource?: PourRatioSource;
 }
 
 export interface BarFile {
