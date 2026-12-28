@@ -3,6 +3,7 @@ import {
   loadCocktailIngredientLinks,
   loadCocktailRecipes,
 } from "../data/catalog.js";
+import { isCherryGarnish, isShelfCategory, resolveBarIngredient } from "./bar-match.js";
 import { findBestMatch, normalizeQuery } from "../lib/fuzzy.js";
 import type {
   BarIngredientRecord,
@@ -280,10 +281,26 @@ export function stockIngredientIds(
   const ids = new Set<string>();
   for (const item of items) {
     if ("quantity" in item && !isBarItemAvailable(item)) continue;
-    if ("ingredientId" in item && item.ingredientId) ids.add(item.ingredientId);
-    for (const query of [item.name, item.brand].filter((value): value is string => Boolean(value))) {
-      const hit = findBestMatch(query, ingredients);
-      if (hit) ids.add(hit.item.id);
+    const cherry = isCherryGarnish(item.name);
+    const nonShelf = item.category !== undefined && !isShelfCategory(item.category);
+    const blocked = (id: string) => {
+      if (cherry && id === "maraschino") return true;
+      if (!nonShelf) return false;
+      const record = ingredients.find((entry) => entry.id === id);
+      return record !== undefined && isShelfCategory(record.category);
+    };
+    if ("ingredientId" in item && item.ingredientId && !blocked(item.ingredientId)) {
+      ids.add(item.ingredientId);
+    }
+    const byName = resolveBarIngredient(item.name, undefined, item.category);
+    if (byName && !blocked(byName.id)) ids.add(byName.id);
+    // Brand is a fallback signal only; a cherry garnish never inherits its brand's bottle
+    // ("Luxardo" would otherwise count as maraschino liqueur).
+    if (item.brand && !cherry) {
+      const byBrand = resolveBarIngredient(item.brand, undefined, item.category);
+      if (byBrand && !blocked(byBrand.id)) ids.add(byBrand.id);
+    }
+    for (const query of [item.name].filter((value): value is string => Boolean(value))) {
       const citrus = citrusAlias(query);
       if (citrus) ids.add(citrus);
     }

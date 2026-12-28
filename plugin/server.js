@@ -41485,6 +41485,41 @@ function isNotFound(error62) {
 // src/engines/bar.ts
 import { randomUUID as randomUUID2 } from "node:crypto";
 
+// src/engines/bar-match.ts
+var SHELF_CATEGORIES = /* @__PURE__ */ new Set(["spirit", "liqueur", "vermouth", "amaro"]);
+function isShelfCategory(category) {
+  return category !== void 0 && SHELF_CATEGORIES.has(category);
+}
+function isCherryGarnish(name) {
+  const tokens = normalizeQuery(name).split(" ");
+  if (!tokens.includes("cherry") && !tokens.includes("cherries")) return false;
+  return !tokens.includes("liqueur") && !tokens.includes("heering") && !tokens.includes("brandy");
+}
+function acceptable(hit, name, category) {
+  if (isCherryGarnish(name) && hit.id === "maraschino") return false;
+  if (category !== void 0 && !isShelfCategory(category) && isShelfCategory(hit.category)) {
+    return false;
+  }
+  return true;
+}
+function resolveBarIngredient(name, brand, category) {
+  const ingredients = loadBarIngredients();
+  const nameHit = findBestMatch(name, ingredients);
+  if (nameHit && acceptable(nameHit.item, name, category)) return nameHit.item;
+  if (brand && !isCherryGarnish(name)) {
+    const brandHit = findBestMatch(brand, ingredients);
+    if (brandHit && acceptable(brandHit.item, name, category)) return brandHit.item;
+  }
+  return void 0;
+}
+function canStoreUnmatched(name, category) {
+  if (isCherryGarnish(name)) return true;
+  return category !== void 0 && !isShelfCategory(category);
+}
+function barIngredientSuggestions(name, limit = 8) {
+  return rankClosest(name, loadBarIngredients(), limit).map((entry) => entry.item.name);
+}
+
 // src/engines/bar-store.ts
 import { mkdir as mkdir2, readFile as readFile2, rename as rename2, writeFile as writeFile2 } from "node:fs/promises";
 import { homedir as homedir2 } from "node:os";
@@ -41522,7 +41557,7 @@ function isNotFound2(error62) {
 }
 
 // src/engines/find-cocktails.ts
-var SHELF_CATEGORIES = /* @__PURE__ */ new Set(["spirit", "liqueur", "vermouth", "amaro"]);
+var SHELF_CATEGORIES2 = /* @__PURE__ */ new Set(["spirit", "liqueur", "vermouth", "amaro"]);
 var INGREDIENT_FAMILIES = [
   ["cointreau", "dry-curacao", "grand-marnier", "blue-curacao"],
   ["white-rum", "aged-rum"],
@@ -41598,7 +41633,7 @@ function toMatchIngredient(link, ingredient) {
     category,
     amountOz: link.amountOz,
     role: link.role,
-    shelf: SHELF_CATEGORIES.has(category)
+    shelf: SHELF_CATEGORIES2.has(category)
   };
 }
 function matchesFilters(match, input2, ingredientById, linksByCocktail) {
@@ -41682,10 +41717,24 @@ function stockIngredientIds(items, ingredients = loadBarIngredients()) {
   const ids = /* @__PURE__ */ new Set();
   for (const item of items) {
     if ("quantity" in item && !isBarItemAvailable(item)) continue;
-    if ("ingredientId" in item && item.ingredientId) ids.add(item.ingredientId);
-    for (const query of [item.name, item.brand].filter((value) => Boolean(value))) {
-      const hit = findBestMatch(query, ingredients);
-      if (hit) ids.add(hit.item.id);
+    const cherry = isCherryGarnish(item.name);
+    const nonShelf = item.category !== void 0 && !isShelfCategory(item.category);
+    const blocked = (id) => {
+      if (cherry && id === "maraschino") return true;
+      if (!nonShelf) return false;
+      const record2 = ingredients.find((entry) => entry.id === id);
+      return record2 !== void 0 && isShelfCategory(record2.category);
+    };
+    if ("ingredientId" in item && item.ingredientId && !blocked(item.ingredientId)) {
+      ids.add(item.ingredientId);
+    }
+    const byName = resolveBarIngredient(item.name, void 0, item.category);
+    if (byName && !blocked(byName.id)) ids.add(byName.id);
+    if (item.brand && !cherry) {
+      const byBrand = resolveBarIngredient(item.brand, void 0, item.category);
+      if (byBrand && !blocked(byBrand.id)) ids.add(byBrand.id);
+    }
+    for (const query of [item.name].filter((value) => Boolean(value))) {
       const citrus = citrusAlias(query);
       if (citrus) ids.add(citrus);
     }
@@ -41747,19 +41796,23 @@ async function addItem(input2, barPath) {
   if (!input2.item?.name) {
     throw new Error("add requires an item with name.");
   }
-  const matched = matchIngredient(input2.item.name, input2.item.brand);
+  const name = input2.item.name;
+  const matched = resolveBarIngredient(name, input2.item.brand, input2.item.category);
+  if (!matched && !canStoreUnmatched(name, input2.item.category)) {
+    throw new BarLookupError(name, barIngredientSuggestions(name));
+  }
   const bar = await readBar(barPath);
   const item = buildItem({
     ...input2.item,
-    name: input2.item.name,
-    category: input2.item.category ?? categoryFromIngredient(matched.category)
-  }, matched.id);
+    name,
+    category: input2.item.category ?? (matched ? categoryFromIngredient(matched.category) : isCherryGarnish(name) ? "garnish" : "other")
+  }, matched?.id);
   bar.items.push(item);
   await writeBar(barPath, bar);
   return {
     action: "add",
     item,
-    matchedIngredient: { id: matched.id, name: matched.name, category: matched.category },
+    matchedIngredient: matched ? { id: matched.id, name: matched.name, category: matched.category } : null,
     inventoryCount: bar.items.length,
     barPath
   };
@@ -41777,10 +41830,16 @@ async function updateItem(input2, barPath) {
     throw new Error(`No item with id ${input2.itemId} is in the bar.`);
   }
   if (input2.item.name) {
-    const matched = matchIngredient(input2.item.name, input2.item.brand ?? item.brand);
-    item.name = input2.item.name;
-    item.ingredientId = matched.id;
-    if (!input2.item.category) item.category = categoryFromIngredient(matched.category);
+    const name = input2.item.name;
+    const category = input2.item.category ?? item.category;
+    const matched = resolveBarIngredient(name, input2.item.brand ?? item.brand, category);
+    if (!matched && !canStoreUnmatched(name, category)) {
+      throw new BarLookupError(name, barIngredientSuggestions(name));
+    }
+    item.name = name;
+    if (matched) item.ingredientId = matched.id;
+    else delete item.ingredientId;
+    if (!input2.item.category && matched) item.category = categoryFromIngredient(matched.category);
   }
   if (input2.item.category) item.category = input2.item.category;
   if (input2.item.brand !== void 0) item.brand = input2.item.brand;
@@ -41886,17 +41945,6 @@ async function whatCanIMake(barPath) {
     shoppingSuggestions
   };
 }
-function matchIngredient(name, brand) {
-  const ingredients = loadBarIngredients();
-  const hit = findBestMatch(name, ingredients) ?? (brand ? findBestMatch(brand, ingredients) : void 0);
-  if (!hit) {
-    throw new BarLookupError(
-      name,
-      rankClosest(name, ingredients, 8).map((entry) => entry.item.name)
-    );
-  }
-  return hit.item;
-}
 function categoryFromIngredient(category) {
   if (category === "juice") return "juice";
   if (category === "spirit" || category === "liqueur" || category === "vermouth" || category === "amaro" || category === "bitters" || category === "syrup" || category === "mixer" || category === "wine" || category === "other") {
@@ -41909,10 +41957,10 @@ function buildItem(input2, ingredientId) {
     id: randomUUID2(),
     name: input2.name,
     category: input2.category,
-    ingredientId,
     quantity: 1,
     addedAt: (/* @__PURE__ */ new Date()).toISOString()
   };
+  if (ingredientId) item.ingredientId = ingredientId;
   if (input2.brand) item.brand = input2.brand;
   if (input2.proof !== void 0) {
     item.proof = input2.proof;

@@ -1,6 +1,10 @@
 import { randomUUID } from "node:crypto";
-import { loadBarIngredients } from "../data/catalog.js";
-import { findBestMatch, rankClosest } from "../lib/fuzzy.js";
+import {
+  barIngredientSuggestions,
+  canStoreUnmatched,
+  isCherryGarnish,
+  resolveBarIngredient,
+} from "./bar-match.js";
 import { defaultBarPath, readBar, writeBar } from "./bar-store.js";
 import { findCocktails, isBarItemAvailable } from "./find-cocktails.js";
 import { swapBarIngredient } from "./swap.js";
@@ -62,19 +66,27 @@ async function addItem(input: ManageBarInput, barPath: string): Promise<unknown>
   if (!input.item?.name) {
     throw new Error("add requires an item with name.");
   }
-  const matched = matchIngredient(input.item.name, input.item.brand);
+  const name = input.item.name;
+  const matched = resolveBarIngredient(name, input.item.brand, input.item.category);
+  if (!matched && !canStoreUnmatched(name, input.item.category)) {
+    throw new BarLookupError(name, barIngredientSuggestions(name));
+  }
   const bar = await readBar(barPath);
   const item = buildItem({
     ...input.item,
-    name: input.item.name,
-    category: input.item.category ?? categoryFromIngredient(matched.category),
-  }, matched.id);
+    name,
+    category:
+      input.item.category ??
+      (matched ? categoryFromIngredient(matched.category) : isCherryGarnish(name) ? "garnish" : "other"),
+  }, matched?.id);
   bar.items.push(item);
   await writeBar(barPath, bar);
   return {
     action: "add",
     item,
-    matchedIngredient: { id: matched.id, name: matched.name, category: matched.category },
+    matchedIngredient: matched
+      ? { id: matched.id, name: matched.name, category: matched.category }
+      : null,
     inventoryCount: bar.items.length,
     barPath,
   };
@@ -94,10 +106,16 @@ async function updateItem(input: ManageBarInput, barPath: string): Promise<unkno
   }
 
   if (input.item.name) {
-    const matched = matchIngredient(input.item.name, input.item.brand ?? item.brand);
-    item.name = input.item.name;
-    item.ingredientId = matched.id;
-    if (!input.item.category) item.category = categoryFromIngredient(matched.category);
+    const name = input.item.name;
+    const category = input.item.category ?? item.category;
+    const matched = resolveBarIngredient(name, input.item.brand ?? item.brand, category);
+    if (!matched && !canStoreUnmatched(name, category)) {
+      throw new BarLookupError(name, barIngredientSuggestions(name));
+    }
+    item.name = name;
+    if (matched) item.ingredientId = matched.id;
+    else delete item.ingredientId;
+    if (!input.item.category && matched) item.category = categoryFromIngredient(matched.category);
   }
   if (input.item.category) item.category = input.item.category;
   if (input.item.brand !== undefined) item.brand = input.item.brand;
@@ -216,18 +234,6 @@ async function whatCanIMake(barPath: string): Promise<unknown> {
   };
 }
 
-function matchIngredient(name: string, brand?: string) {
-  const ingredients = loadBarIngredients();
-  const hit = findBestMatch(name, ingredients) ?? (brand ? findBestMatch(brand, ingredients) : undefined);
-  if (!hit) {
-    throw new BarLookupError(
-      name,
-      rankClosest(name, ingredients, 8).map((entry) => entry.item.name),
-    );
-  }
-  return hit.item;
-}
-
 function categoryFromIngredient(category: string): BarItemCategory {
   if (category === "juice") return "juice";
   if (
@@ -246,15 +252,15 @@ function categoryFromIngredient(category: string): BarItemCategory {
   return "other";
 }
 
-function buildItem(input: ManageBarItemInput & { name: string; category: BarItemCategory }, ingredientId: string): BarItem {
+function buildItem(input: ManageBarItemInput & { name: string; category: BarItemCategory }, ingredientId: string | undefined): BarItem {
   const item: BarItem = {
     id: randomUUID(),
     name: input.name,
     category: input.category,
-    ingredientId,
     quantity: 1,
     addedAt: new Date().toISOString(),
   };
+  if (ingredientId) item.ingredientId = ingredientId;
   if (input.brand) item.brand = input.brand;
   if (input.proof !== undefined) {
     item.proof = input.proof;
