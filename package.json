@@ -23,6 +23,10 @@
     "dev": "tsx src/index.ts",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepare:web": "node scripts/prepare-web.mjs",
+    "dev:web": "npm run prepare:web && vite --config web/vite.config.ts",
+    "build:web": "npm run prepare:web && vite build --config web/vite.config.ts",
+    "preview:web": "vite preview --config web/vite.config.ts",
     "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
   "keywords": [
@@ -46,6 +50,7 @@
     "esbuild": "^0.28.2",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2"
   }
 }

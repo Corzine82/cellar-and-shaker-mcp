@@ -1,5 +1,7 @@
 # cellar-and-shaker-mcp
 
+**Live interactive demo:** [https://corzine82.github.io/cellar-and-shaker-mcp/](https://corzine82.github.io/cellar-and-shaker-mcp/)
+
 A local [Model Context Protocol](https://modelcontextprotocol.io) server for wine pairing and cocktail chemistry. Ask for a bottle that fits tonight's dinner, check whether a Barolo is ready, or see why a Daiquiri tastes sweet — all from curated data and deterministic math, with no API keys and no network calls.
 
 The server speaks MCP over **stdio**, so Grok Build, Cursor, Claude Desktop, and other MCP hosts can launch it as a child process. It runs 100% locally, makes zero external network calls, and requires zero credentials.
@@ -114,6 +116,18 @@ Read-only discovery against 63 recipes and 226 ingredient links. Uses saved `bar
 Optional inputs: `query`, `baseSpirit`, `ingredient`, `maxMissing` (`0` = Ready to Make, `1` = missing one shelf bottle), `includeRecipe`, `shoppingList`, `barItems`.
 
 Shelf bottles (`spirit`, `liqueur`, `vermouth`, `amaro`) can block Ready to Make. Pantry items (`bitters`, `syrup`, `juice`, `mixer`, `other`, `wine`) never block Ready to Make and are listed as `pantryItems`, `inBarPantryItems`, and `missingPantryItems`. Family matching treats triple sec / Cointreau as orange liqueur, groups rum styles, and allows bourbon/rye whiskey coverage where appropriate. When a commercial mixer in the bar is made for a drink (for example an Old Fashioned mixer and the Old Fashioned), that result includes `barMixers` with the mixer’s `defaultPourOz`, `pairedSpiritOz`, and `pourRatioSource`. Pantry entries that are themselves catalog mixers with a pour also carry those fields. Results sort Ready first, then fewest missing shelf bottles, then classics, then A–Z. `shoppingList: true` ranks missing shelf bottles by how many additional cocktails each unlocks.
+
+## Browser demo
+
+The GitHub Pages app is a static, client-side companion to the MCP server. It reuses the same TypeScript pairing, cocktail, AVA, and winery engines, and keeps **My Bar & Cellar** in `localStorage`.
+
+```bash
+npm install
+npm run build:web
+npm run preview:web
+```
+
+`npm run build:web` writes the site to `dist-web/`. After this repository is merged to `main`, enable Pages under **Settings → Pages → GitHub Actions**. The included workflow builds the demo and deploys it to `https://corzine82.github.io/cellar-and-shaker-mcp/`.
 
 ## Quickstart
 
@@ -279,6 +293,7 @@ On Windows, escape backslashes in paths (`C:\\Users\\you\\cellar-and-shaker-mcp\
 plugin/server.js           committed Node bundle used by .mcp.json
 skills/cellar-and-shaker/  plugin skill for the nine MCP tools
 data/                      281 official TTB US AVAs, 17,925 TTB-permitted US wineries, 105 bar ingredients, and 63 cocktails
+web/                       static browser demo for GitHub Pages
 src/
   index.ts          stdio entrypoint
   server.ts         createServer() factory
@@ -299,6 +314,8 @@ tests/              vitest coverage for engines and MCP registration
 | `npm run dev` | Run the stdio server from source with `tsx` |
 | `npm test` | Run unit tests |
 | `npm run typecheck` | Strict TypeScript check |
+| `npm run build:web` | Bundle the static GitHub Pages demo into `dist-web/` |
+| `npm run preview:web` | Preview the built demo locally |
 
 ## License
 
