@@ -236,10 +236,22 @@ async function cocktailMatches(maxMissing?: number) {
   );
 }
 
+function toneFor(route: Route): "wine" | "bar" {
+  switch (route.name) {
+    case "make":
+    case "makeResults":
+    case "cocktails":
+    case "recipe":
+      return "bar";
+    default:
+      return "wine";
+  }
+}
+
 function chrome(route: Route, body: string): string {
   const home = route.name === "home";
   return `
-    <div class="shell">
+    <div class="shell tone-${toneFor(route)}">
       <header class="topbar">
         <a class="brand" href="#/" data-nav="#/">
           <strong>Cellar &amp; Shaker</strong>
@@ -312,7 +324,7 @@ function drawerHtml(): string {
             .join("");
     return `
       <div class="drawer-backdrop" data-action="close-drawer">
-        <aside class="drawer" role="dialog" aria-labelledby="swap-title" data-stop>
+        <aside class="drawer bar-drawer" role="dialog" aria-labelledby="swap-title" data-stop>
           <header>
             <div>
               <p class="kicker">Swap an ingredient</p>
@@ -343,7 +355,7 @@ function drawerHtml(): string {
   });
   return `
     <div class="drawer-backdrop" data-action="close-drawer">
-      <aside class="drawer" role="dialog" aria-labelledby="scale-title" data-stop>
+      <aside class="drawer bar-drawer" role="dialog" aria-labelledby="scale-title" data-stop>
         <header>
           <div>
             <p class="kicker">Scale / check balance</p>
@@ -390,19 +402,23 @@ function homeScreen(): string {
       <p class="lede">Match cocktails to the bottles you already own, browse the recipe book, pair a wine with dinner, or look up a grape, region, or winery.</p>
     </section>
     <div class="grid two">
-      <button class="card-btn" type="button" data-nav="#/make">
+      <button class="card-btn accent-bar" type="button" data-nav="#/make">
+        <em class="card-tag">Cocktails</em>
         <strong>What Can I Make?</strong>
         <span>Check off bottles on your shelf, then see drinks you can pour now or with one bottle missing.</span>
       </button>
-      <button class="card-btn" type="button" data-nav="#/cocktails">
+      <button class="card-btn accent-bar" type="button" data-nav="#/cocktails">
+        <em class="card-tag">Bar</em>
         <strong>Browse Cocktails</strong>
         <span>Search the recipe catalog, open a drink, then swap a bottle or scale the batch.</span>
       </button>
-      <button class="card-btn" type="button" data-nav="#/pair">
+      <button class="card-btn accent-wine" type="button" data-nav="#/pair">
+        <em class="card-tag">Wine</em>
         <strong>Pair Wine with Dinner</strong>
         <span>Pick the meal, then read fit scores, clash warnings, serving temperature, and glassware.</span>
       </button>
-      <button class="card-btn" type="button" data-nav="#/explore">
+      <button class="card-btn accent-wine" type="button" data-nav="#/explore">
+        <em class="card-tag">Cellar</em>
         <strong>Explore Wineries &amp; Wine</strong>
         <span>Look up grapes, vintage windows, US wine regions, and the winery catalog. Save bottles to My Cellar.</span>
       </button>
@@ -638,10 +654,10 @@ function exploreScreen(): string {
       <p class="lede">One catalog at a time: grapes, regions, wineries, or the bottles you already own.</p>
     </section>
     <div class="grid two">
-      <button class="card-btn" type="button" data-nav="#/grapes"><strong>Grape catalog</strong><span>Profiles, serving notes, and vintage windows.</span></button>
-      <button class="card-btn" type="button" data-nav="#/regions"><strong>US wine regions</strong><span>Official AVAs, including curated climate and soils.</span></button>
-      <button class="card-btn" type="button" data-nav="#/wineries"><strong>Winery search</strong><span>Fast lookup across the US winery dataset.</span></button>
-      <button class="card-btn" type="button" data-nav="#/cellar"><strong>My Cellar</strong><span>Save bottles in this browser and see what is drinking now.</span></button>
+      <button class="card-btn accent-wine" type="button" data-nav="#/grapes"><strong>Grape catalog</strong><span>Profiles, serving notes, and vintage windows.</span></button>
+      <button class="card-btn accent-wine" type="button" data-nav="#/regions"><strong>US wine regions</strong><span>Official AVAs, including curated climate and soils.</span></button>
+      <button class="card-btn accent-wine" type="button" data-nav="#/wineries"><strong>Winery search</strong><span>Fast lookup across the US winery dataset.</span></button>
+      <button class="card-btn accent-wine" type="button" data-nav="#/cellar"><strong>My Cellar</strong><span>Save bottles in this browser and see what is drinking now.</span></button>
     </div>
   `;
 }
