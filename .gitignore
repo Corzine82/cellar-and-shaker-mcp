@@ -1,5 +1,7 @@
 node_modules/
 dist/
+dist-web/
+web/.generated/
 coverage/
 *.log
 .DS_Store
